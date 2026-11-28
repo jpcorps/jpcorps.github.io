@@ -121,6 +121,7 @@
   - 그림: 직접 만든 3장 `static/images/tech-art/render-graph/` (`make_figures.py`, 패스 11개 장난감 프레임: 타임라인→의존→기록 순서 묶기 9묶음 vs ASAP 8묶음, 오래 사는 것부터 2D 메모리 배치 180→144→구름 늦추기 120MB. 실행 1초).
   - ipotrick.github.io 는 WebFetch 바로 열면 PROVENANCE_REQUIRED. `ipotrick "Practical, efficient render graphs"` 검색(extended) 뒤 열렸다. 본문 7만 자라 WebFetch 가 앞 4만 자만 원문 그대로, 뒤('Wiggling passes' 이후: subchannel, split barrier, async compute, static graph)는 요약으로만 받았다 — 뒷부분 숫자(RTX 4080 등)는 확인 안 돼 글에 안 썼다. 이미지 src 는 안 나옴.
   - 장난감 요령: ASAP 로 옮겨도 메모리 최고점(조명 묶음)에서 빠지지 않는 패스는 꿈틀거려도 효과가 없다. 최고점 뒤로 갈 수 있는 패스(반투명 옆의 구름)를 둬야 차이가 보였다.
+  - jpcorps.com 은 이 클라우드 세션에서 curl 연결 거부(프록시 403). 배포 확인은 Actions 의 build·deploy 성공과 로컬 Hugo 빌드(** 0개)로 대신했다.
   - GPW 464 남은 후보: Smolder 볼류메트릭(유튜브), 복셀→SDF 브릭(pptx, proton drive), bx::Blk 메모리, Real Cameras are Radiometric, Row/Column major 영상. 11-29 07시 기준 GPW 465 아직 없음.
 
 ## 알게 된 것
@@ -138,6 +139,7 @@
 - front matter 시각이 `07:30:00+09:00` 인데, Hugo 는 빌드 시점보다 미래인 글을 빼고 만든다(buildFuture 꺼짐).
 - **07:30 KST 전에 push 하면 그 배포에서 글이 빠지고, 다음 push 까지 안 보인다.** push 는 07:30 이후에 하거나, 일찍 끝났으면 기다렸다가 한다.
 - 확인: GitHub Actions 의 "Build with Hugo" 단계 시작 시각이 07:30 KST 이후인지 본다.
+- 2026-11-29: 07:28:55 에 실수로 push 해서 빌드가 07:29:18 에 돌았다. 그 run 이 끝난 뒤 GitHub MCP `actions_run_trigger` 의 `rerun_workflow_run` 으로 같은 run 을 다시 돌리니 해결됐다(빈 커밋 불필요). push 직전에 `TZ=Asia/Seoul date` 로 시각을 꼭 확인할 것.
 
 ### 로컬에서 Hugo 빌드로 미리 확인하기
 - 워크플로가 Hugo `0.157.0` extended 를 쓴다. 같은 버전 바이너리를 받아 쓴다.
