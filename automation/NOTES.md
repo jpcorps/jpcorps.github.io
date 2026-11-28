@@ -116,6 +116,13 @@
   - jendrikillner.com 은 WebFetch 바로 열면 PROVENANCE_REQUIRED. `jendrikillner "Graphics Programming weekly - Issue 465"` 검색(extended)에 나온 https://www.jendrikillner.com/tags/weekly/ 는 열렸다. 11-28 07시 기준 최신 464, 465 아직 없음.
   - 다른 후보(아직 안 다룸): GPW 464 의 ipotrick 렌더 그래프, 'Real Cameras are Radiometric'(arXiv 2611.25265). lisyarus 가 푸아송 과정과 볼륨 렌더링 관계 후속 글을 예고했다.
 
+- 2026-11-29 GPU 에게 '언제 기다릴지'를 대신 정해 주는 장부 — 렌더 그래프를 처음부터 쉽게 읽기 (원문 소개글, Ipotrick 'Practical, efficient render graphs' 2026-11-20, GPW 464 에서 찾음)
+  - 파일: `content/posts/2026-11-29-practical-render-graphs.md`
+  - 그림: 직접 만든 3장 `static/images/tech-art/render-graph/` (`make_figures.py`, 패스 11개 장난감 프레임: 타임라인→의존→기록 순서 묶기 9묶음 vs ASAP 8묶음, 오래 사는 것부터 2D 메모리 배치 180→144→구름 늦추기 120MB. 실행 1초).
+  - ipotrick.github.io 는 WebFetch 바로 열면 PROVENANCE_REQUIRED. `ipotrick "Practical, efficient render graphs"` 검색(extended) 뒤 열렸다. 본문 7만 자라 WebFetch 가 앞 4만 자만 원문 그대로, 뒤('Wiggling passes' 이후: subchannel, split barrier, async compute, static graph)는 요약으로만 받았다 — 뒷부분 숫자(RTX 4080 등)는 확인 안 돼 글에 안 썼다. 이미지 src 는 안 나옴.
+  - 장난감 요령: ASAP 로 옮겨도 메모리 최고점(조명 묶음)에서 빠지지 않는 패스는 꿈틀거려도 효과가 없다. 최고점 뒤로 갈 수 있는 패스(반투명 옆의 구름)를 둬야 차이가 보였다.
+  - GPW 464 남은 후보: Smolder 볼류메트릭(유튜브), 복셀→SDF 브릭(pptx, proton drive), bx::Blk 메모리, Real Cameras are Radiometric, Row/Column major 영상. 11-29 07시 기준 GPW 465 아직 없음.
+
 ## 알게 된 것
 
 ### 원문 페이지 읽기 (WebFetch 권한)
