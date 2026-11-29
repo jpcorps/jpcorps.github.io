@@ -6,7 +6,10 @@
 - 테크니컬 아트 소개글을 쓸 때는 `automation/WRITING_GUIDE.md` 를 먼저 읽고 그대로 따른다.
 - 작업 전에 `automation/NOTES.md`(세션 간 공유 작업 노트: 지금까지 올린 글, 알게 된 함정과 요령)를 읽는다. 새로 알게 된 것은 거기에 덧붙인다.
 - "티스토리에 글 올려 줘" 처럼 이 블로그 글을 티스토리(chulin28ho.tistory.com)에 올리라는 요청을 받으면, 먼저 `automation/TISTORY_CROSSPOST.md` 를 읽고 그 방법대로 한다. 컴퓨터가 바뀌어도 같은 방식이다.
-  - 폰 등 어디서 명령하든 **JP-PC(항시 켜 두는 노트북)의 Chrome(Claude in Chrome 도구)** 으로 올린다. 클라우드 세션이라 Chrome 이 없다고 하지 말고, 이 PC 에 붙은 `mcp__claude-in-chrome__*` 도구를 불러(ToolSearch) 쓴다. 도구가 정말 없으면 오류 내용을 JP 에게 그대로 알린다.
+  - 손으로 올릴 때는 지금 PC 의 Chrome(Claude in Chrome 도구, `mcp__claude-in-chrome__*` 를 ToolSearch 로 불러 씀)으로 올린다. 도구가 정말 없으면 오류 내용을 JP 에게 그대로 알린다.
+- **매일 글 쓰기와 티스토리 자동 게시는 노트북(항시 켜 두는 PC) 한 대에서만 돈다.** 노트북의 Claude 예약 작업이 07:17 에 `automation/DAILY_POST_TASK.md` 대로 글을 써서 push 하고, 이어서 `automation/tistory_autopost.py` 로 티스토리에 바로 올린다. 로그인이 풀려 있으면 노트북에 로그인 창이 뜨고, JP 가 로그인하면 바로 올라간다.
+  - 노트북 설정(새로 하거나 다시 할 때): JP 가 "automation/LAPTOP_SETUP.md 읽고 그대로 해"라고 하면 그 문서대로 한다.
+  - 클라우드 루틴은 2026-11-29 에 껐다. 다시 켜지 않는다. 데스크톱 등 다른 PC 에는 예약을 만들지 않는다(같은 글이 두 번 올라갈 수 있다).
   - JP 가 어떤 글인지 말하지 않았으면 문서의 "어떤 글을 올릴지 정하기" 대로 **아직 티스토리에 안 올린 글을 번호 목록으로 추천하고, JP 가 번호로 고른 글만** 올린다. 번호를 받기 전에는 발행하지 않는다.
 - 테마는 서브모듈(`themes/hugo-theme-stack`)이다. 테마 파일을 직접 고치지 말고 `layouts/` 에서 덮어쓴다.
 - 이글루스 백업 글은 이미지 수천 장을 포함하므로 clone 은 `--depth 1` 로 한다.

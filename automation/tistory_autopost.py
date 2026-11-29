@@ -164,6 +164,51 @@ def pick_posts(args, tistory_titles: set[str]) -> list[dict]:
     return cands[: args.max]
 
 
+WAIT_DEPLOY_MIN = 20
+LOCK_FILE = DATA_DIR / "run.lock"
+
+
+def acquire_lock() -> bool:
+    """한 PC 에서 한 번에 하나만 돈다. 로그인을 몇 시간 기다리는 동안 08:00 예약 실행이 겹쳐도 두 번 올리지 않게."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for _ in range(2):
+        try:
+            fd = os.open(LOCK_FILE, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {time.time()}".encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                pid, started = LOCK_FILE.read_text().split()
+                alive = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True,
+                                       text=True).stdout.count(pid) > 0
+                if alive and time.time() - float(started) < 14 * 3600:
+                    return False
+            except Exception:
+                pass
+            LOCK_FILE.unlink(missing_ok=True)   # 죽은 실행이 남긴 잠금
+    return False
+
+
+def release_lock() -> None:
+    try:
+        if LOCK_FILE.read_text().split()[0] == str(os.getpid()):
+            LOCK_FILE.unlink()
+    except Exception:
+        pass
+
+
+def wait_url(url: str, minutes: int) -> bool:
+    deadline = time.time() + minutes * 60
+    while True:
+        if url_ok(url):
+            return True
+        if time.time() >= deadline:
+            return False
+        log(f"원본이 아직 안 열림(배포 중?). 30초 뒤 다시 본다: {url}")
+        time.sleep(30)
+
+
 def url_ok(url: str) -> bool:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -310,8 +355,8 @@ def tistory_titles(page) -> set[str]:
 
 def publish_one(page, post: dict, dry_run: bool) -> tuple[int, str] | None:
     log(f"글: {post['title']}  ({post['url']})")
-    if not url_ok(post["url"]):
-        raise RuntimeError(f"원본 주소가 아직 안 열림(배포 전?): {post['url']}")
+    if not wait_url(post["url"], WAIT_DEPLOY_MIN):
+        raise RuntimeError(f"원본 주소가 {WAIT_DEPLOY_MIN}분 기다려도 안 열림(배포 실패?): {post['url']}")
 
     page.goto(NEWPOST_URL, wait_until="domcontentloaded")
     page.wait_for_selector("#post-title-inp", timeout=30000)
@@ -444,11 +489,38 @@ def main() -> int:
     ap.add_argument("--show", action="store_true", help="브라우저 창을 보이게 한다")
     ap.add_argument("--login-wait", type=int, default=30, help="로그인 기다리는 시간(분)")
     ap.add_argument("--no-pull", action="store_true", help="시작할 때 git pull 하지 않는다")
+    ap.add_argument("--wait-deploy", type=int, default=20,
+                    help="원본 주소가 200 이 될 때까지 기다리는 시간(분). push 직후 부를 때 배포를 기다린다")
+    ap.add_argument("--background", action="store_true",
+                    help="자기 자신을 따로 띄우고 바로 끝난다(글 쓰는 세션이 로그인 대기에 묶이지 않게)")
     args = ap.parse_args()
+
+    if args.background:
+        argv = [a for a in sys.argv[1:] if a != "--background"]
+        flags = getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+        pyw = Path(sys.executable).with_name("pythonw.exe")
+        exe = str(pyw) if pyw.exists() else sys.executable
+        proc = subprocess.Popen([exe, str(Path(__file__).resolve()), *argv], cwd=REPO,
+                                creationflags=flags, close_fds=True)
+        print(f"백그라운드로 시작함 (pid {proc.pid}). 로그: {LOG_DIR}")
+        return 0
 
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     _log_file = open(LOG_DIR / f"{dt.datetime.now(KST):%Y-%m-%d}.log", "a", encoding="utf-8")
+    global WAIT_DEPLOY_MIN
+    WAIT_DEPLOY_MIN = args.wait_deploy
 
+    if not args.login and not acquire_lock():
+        log("다른 실행이 이미 돌고 있다(로그인 대기 중일 수 있음). 이번 실행은 그냥 끝낸다.")
+        return 0
+    try:
+        return run(args)
+    finally:
+        if not args.login:
+            release_lock()
+
+
+def run(args) -> int:
     with sync_playwright() as pw:
         if args.login:
             return 0 if wait_for_login(pw, args.login_wait) else 2
