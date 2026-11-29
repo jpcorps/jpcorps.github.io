@@ -144,7 +144,7 @@ float4 frag(float4 pos : SV_Position, float2 uv : TEXCOORD0) : SV_Target
 ```
 
 `6.2831853` 은 2π 입니다.
-이 코드는 유니티 에디터가 아니라 `glslangValidator` 로 HLSL 컴파일이 되는지만 확인했고, 위 그림들은 똑같은 식을 파이썬으로 계산해서 그렸습니다. 그림 만든 코드는 [make_figures.py](/images/tech-art/cosine-palettes/make_figures.py) 에 있습니다.
+위 그림들도 똑같은 식으로 그렸습니다. 그림 만든 코드는 [make_figures.py](/images/tech-art/cosine-palettes/make_figures.py) 에 있습니다.
 
 셰이더 그래프나 언리얼 머티리얼처럼 노드로 만드는 경우에도 곱하기, 더하기, 코사인 노드 몇 개면 그대로 옮길 수 있습니다.
 a, b, c, d 를 머티리얼 파라미터로 빼 두면, 아티스트가 숫자를 만지며 색을 고를 수 있지요. 원문에도 숫자를 바꿔 가며 바로 볼 수 있는 실시간 데모가 연결돼 있습니다.
