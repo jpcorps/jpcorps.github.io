@@ -107,10 +107,28 @@ JP 가 글 경로·제목·태그를 다 줬을 때의 흐름이다. 다른 컴�
 
 올린 기록: 2026-11-23 엔드필드 한 프레임 글 → /1016 (그림 8장, 위 순서 그대로 성공).
 
+## 자동 게시 스크립트 (2026-11-29, JP 가 공개 자동 발행을 허락함)
+
+위 손 절차를 Playwright 로 옮긴 `automation/tistory_autopost.py` 가 있다. JP-PC 의 Windows 작업 스케줄러가 매일 08:00 에 부른다(07:30 배포 뒤).
+
+- 처음 한 번: `python automation/tistory_autopost.py --login` → 뜬 창에서 JP 가 카카오 로그인('로그인 상태 유지' 켜기).
+  로그인 정보는 `%LOCALAPPDATA%\jpcorps-tistory\`(브라우저 프로필 + `cookies.json`)에만 있다. 저장소에 넣지 않는다.
+- 스케줄 등록: `powershell -ExecutionPolicy Bypass -File automation\tistory_autopost_task.ps1` (지우기는 `-Remove`).
+- 매번 하는 일: `git pull` → 후보 고르기 → 원본 200 확인 → HTML 모드로 제목·본문 → 그림 로딩·`pre` 글자 수·태그 검사 → 공개 발행 → `/번호` 를 다시 받아 제목·그림 수 검증 → NOTES.md 에 기록, commit, push → Windows 알림.
+- 후보: 테크니컬 아트 글 중 NOTES.md 와 티스토리 글 목록에 없는 것, 그리고 **NOTES.md 에 기록된 가장 최근 글보다 새 글**만. 밀린 글은 `--include-backlog` 나 `--file content/posts/...md` 로 직접.
+- 검사가 하나라도 틀리면 발행하지 않고 알림만 보낸다. 로그는 `%LOCALAPPDATA%\jpcorps-tistory\logs\날짜.log`.
+- 로그인이 풀려 있으면 보이는 로그인 창을 띄우고 30분 기다린다. 그동안 JP 가 로그인하면 이어서 올린다. 아니면 종료 코드 2.
+- 시험은 `--dry-run`(발행 창에서 '공개 발행' 버튼 확인 후 취소). `--show` 를 붙이면 창이 보인다.
+- 스크립트로 알게 된 함정:
+  - 모드 메뉴 'HTML' 은 화면 배치에 따라 `#editor-mode-html` 또는 `#editor-mode-html-tistory` 이고 숨은 사본이 있다. `:visible` 로 고른다.
+  - `label[for=open20]` 은 높이 0 이라 Playwright 가 못 누른다. `#open20` 라디오를 직접 `check`.
+  - 로그인 대기 중 `time.sleep` 을 쓰면 Playwright 가 주소 변화를 못 받는다. `page.wait_for_timeout` 을 쓴다.
+  - 티스토리 로그인 쿠키는 세션 쿠키라 브라우저를 닫으면 프로필에서 사라진다. 그래서 `cookies.json` 에 만료를 늘려 저장해 두고 다음 실행 때 되살린다.
+  - dry-run 이 본문을 넣었다 지우면 임시저장 글이 생긴다. 다음 실행의 '이어서 작성' 창은 스크립트가 '취소'로 닫는다.
+
 ## 하지 않는 것
 
-- 매일 자동으로 올리는 예약 작업은 만들지 않았다. 필요하면 JP 가 따로 요청한다. 공개 글이 자동으로 나가는 설정이니 반드시 JP 의 확인을 받는다.
-- 로그인, 비밀번호, 캡차는 Claude 가 대신 하지 않는다.
+- 로그인, 비밀번호, 캡차는 Claude 도 스크립트도 대신 하지 않는다.
 
 ## 참고: 예전에 JP 가 만들어 둔 도구
 
