@@ -111,6 +111,11 @@ JP 가 글 경로·제목·태그를 다 줬을 때의 흐름이다. 다른 컴�
 
 위 손 절차를 Playwright 로 옮긴 `automation/tistory_autopost.py` 가 있다. JP-PC 의 Windows 작업 스케줄러가 매일 08:00 에 부른다(07:30 배포 뒤).
 
+- **다른 컴퓨터로 옮길 때** (스크립트는 저장소에 있지만 로그인·스케줄은 그 PC 에만 있다):
+  1. `git clone --depth 1 https://github.com/jpcorps/jpcorps.github.io` 하고 그 PC 에서 `git push` 가 되게 GitHub 로그인.
+  2. Python 3.10+ 와 Chrome 설치, `pip install playwright pyyaml`. (Chrome 을 못 깔면 `python -m playwright install chromium` 후 스크립트의 `channel="chrome"` 을 지운다.)
+  3. 아래 `--login` 으로 그 PC 에서 다시 로그인하고, `--dry-run --file <글>` 로 시험한 뒤 스케줄 등록.
+  4. **예전 PC 의 스케줄은 `-Remove` 로 지운다.** 두 PC 가 같은 시각에 돌면 같은 글이 두 번 올라갈 수 있다.
 - 처음 한 번: `python automation/tistory_autopost.py --login` → 뜬 창에서 JP 가 카카오 로그인('로그인 상태 유지' 켜기).
   로그인 정보는 `%LOCALAPPDATA%\jpcorps-tistory\`(브라우저 프로필 + `cookies.json`)에만 있다. 저장소에 넣지 않는다.
 - 스케줄 등록: `powershell -ExecutionPolicy Bypass -File automation\tistory_autopost_task.ps1` (지우기는 `-Remove`).
