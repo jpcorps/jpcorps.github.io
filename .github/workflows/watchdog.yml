@@ -1,0 +1,23 @@
+name: Watchdog (daily post + Tistory check)
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 매일 10:00 KST
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (글 목록만 필요)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            content/posts
+            automation
+          sparse-checkout-cone-mode: true
+      - name: Run watchdog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 automation/watchdog.py --issue
