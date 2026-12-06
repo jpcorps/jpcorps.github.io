@@ -3,6 +3,7 @@
 "대충 살아가는 게임개발자"(jpcorps.com) 블로그. Hugo + hugo-theme-stack, main 에 push 하면 GitHub Actions 가 GitHub Pages 로 배포한다.
 
 - `content/posts/` 의 글 대부분(2천여 편)은 이글루스 백업이다. 수정하거나 지우지 않는다.
+- JP 가 "깃허브 보고 이어서 해"처럼 말하면 `git pull` 후 `automation/HANDOFF.md`(직전 세션이 어디까지 했고 뭐가 남았는지)를 읽고 이어간다.
 - 테크니컬 아트 소개글을 쓸 때는 `automation/WRITING_GUIDE.md` 를 먼저 읽고 그대로 따른다.
 - 작업 전에 `automation/NOTES.md`(세션 간 공유 작업 노트: 지금까지 올린 글, 알게 된 함정과 요령)를 읽는다. 새로 알게 된 것은 거기에 덧붙인다.
 - "티스토리에 글 올려 줘" 처럼 이 블로그 글을 티스토리(chulin28ho.tistory.com)에 올리라는 요청을 받으면, 먼저 `automation/TISTORY_CROSSPOST.md` 를 읽고 그 방법대로 한다. 컴퓨터가 바뀌어도 같은 방식이다.
