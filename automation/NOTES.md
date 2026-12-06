@@ -208,3 +208,4 @@
 - 07:17 에 클라우드 예약 작업 "jpcorps 테크니컬 아트 하루 한 편"(trig_01DYE2T2tp1LLuHajWfrsVkB)이 돌았다. 2026-12-05 18:01 KST 에 설정이 바뀐 기록이 있어, 노트북 작업을 다시 켤 때 이것도 같이 켜진 것으로 보인다. 그 실행은 중복 방지로 글을 쓰지 않고 JP 에게 알림만 보냈다. 끄는 건 JP 몫.
 - 같은 세션에서 JP 가 ben3d.ca GTA 6 렌더링 글로 써 달라고 해서 `2026-12-06-gta6-rendering-what-we-know.md` 를 씀(클라우드에서 직접). 티스토리에는 아직 안 올림.
 - ben3d.ca 는 클라우드 프록시가 curl 을 403 으로 막고, 이미지 주소는 WebFetch 도 PROVENANCE_REQUIRED 로 막혔다. 본문 WebFetch 로 받은 `ben3d.ca/api/images?...&hash=...` 주소를 그대로 썼고 직접 열어 확인은 못 했다.
+- 같은 세션 두 번째 요청: arXiv 2605.17557 신경망 헤어 G 버퍼 AA 논문 → `2026-12-06-neural-hair-gbuffer-antialiasing.md`. arXiv HTML 은 WebFetch 가 텍스트로만 돌려줘 그림 주소가 안 나온다. 프로젝트 페이지(theo-wu.github.io/NeuralHairGAA)는 처음엔 PROVENANCE_REQUIRED 였는데, 논문 제목으로 WebSearch 해서 결과에 나온 뒤 열렸다. teaser.jpeg, static.jpg 를 걸었고(curl 은 프록시 403 이라 직접 확인 못 함), 설명 그림 2장은 matplotlib 로 직접 그림(`static/images/tech-art/neural-hair-gbuffer-aa/`).
