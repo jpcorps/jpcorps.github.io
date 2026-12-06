@@ -203,3 +203,8 @@
 - 문제가 있으면 저장소에 `[감시] ...` 이슈가 열리고(같은 날 같은 종류는 한 번만), 작업이 실패로 표시된다. GitHub 알림 메일이 JP 에게 간다. 해결되면 이슈를 닫는다.
 - 티스토리 RSS 제목은 `&amp;mdash;` 처럼 이중 이스케이프돼 있다(`watchdog.py` 의 `norm()` 이 풀어서 비교). RSS 에는 최근 10편만 있다.
 - 시험: `python automation/watchdog.py --today 2026-12-04` 처럼 날짜를 바꿔 본다. 노트북 쪽 Windows 알림(`tistory_autopost.py`)은 그대로 있고, 이건 그것과 별개의 외부 감시다.
+
+## 2026-12-06 클라우드 예약 작업이 다시 켜져 있었음
+- 07:17 에 클라우드 예약 작업 "jpcorps 테크니컬 아트 하루 한 편"(trig_01DYE2T2tp1LLuHajWfrsVkB)이 돌았다. 2026-12-05 18:01 KST 에 설정이 바뀐 기록이 있어, 노트북 작업을 다시 켤 때 이것도 같이 켜진 것으로 보인다. 그 실행은 중복 방지로 글을 쓰지 않고 JP 에게 알림만 보냈다. 끄는 건 JP 몫.
+- 같은 세션에서 JP 가 ben3d.ca GTA 6 렌더링 글로 써 달라고 해서 `2026-12-06-gta6-rendering-what-we-know.md` 를 씀(클라우드에서 직접). 티스토리에는 아직 안 올림.
+- ben3d.ca 는 클라우드 프록시가 curl 을 403 으로 막고, 이미지 주소는 WebFetch 도 PROVENANCE_REQUIRED 로 막혔다. 본문 WebFetch 로 받은 `ben3d.ca/api/images?...&hash=...` 주소를 그대로 썼고 직접 열어 확인은 못 했다.

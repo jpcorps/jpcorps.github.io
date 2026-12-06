@@ -23,3 +23,4 @@
 - 2026-11-29 | https://ipotrick.github.io/site/blogs/practical-efficient-rendergraphs/ | 2026-11-29-practical-render-graphs.md
 - 2026-12-02 | https://blog.maximeheckel.com/posts/moebius-style-post-processing | 2026-12-02-moebius-style-post-processing.md
 - 2026-12-05 | (요청 글, CEDEC 2026) https://www.famitsu.com/article/202608/83946 | 2026-12-05-mhs3-anime-rendering-cedec2026.md
+- 2026-12-06 | (요청 글) https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far | 2026-12-06-gta6-rendering-what-we-know.md
