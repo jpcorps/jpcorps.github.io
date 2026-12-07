@@ -218,3 +218,4 @@
 - SIGGRAPH Advances 발표 자료(PDF)는 크기가 커서 웹 읽기 도구가 못 읽는 경우가 있다(10MB 제한). 5MB 쯤인 PDF 는 저장된 파일을 PyMuPDF(`pip install pymupdf`, `import fitz`)로 `get_text()` 하면 발표자 노트 글자가 나온다. 슬라이드 그림은 글자로 안 나오니 개념 그림은 직접 만든다(`static/images/tech-art/pssr-upgrade/make_figures.py`, 글꼴은 'Malgun Gothic').
 - matplotlib 로 그림을 만들 때 로그 눈금의 마이너스 기호가 깨지면 눈금 글자를 직접 지정한다.
 - 2026-12-07: gamemakers.jp Digital Dragons 2026 기사(2026_12_06_152991)는 강연 영상 3편 소개뿐이라 글감으로 얇다. 유튜브는 클라우드 WebFetch 가 PROVENANCE_REQUIRED 로 막혔다. JP 가 "하루에 하나씩 깊게"라고 해서 강연 3편을 requests.md 에 넣었다(매일 작업이 하루 한 편씩 처리).
+- 2026-12-07 22:22 KST: 클라우드 예약 작업(trig_01DYE2T2tp1LLuHajWfrsVkB)이 손으로 실행됐다. 오늘 글(PSSR)이 이미 있고, requests.md 의 Digital Dragons 강연은 유튜브가 클라우드에서 막혀 못 읽으므로 글을 쓰지 않고 알림만 보냈다. 이 예약 작업은 아직 켜져 있으니 JP 가 꺼야 한다.
