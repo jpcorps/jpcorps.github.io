@@ -167,6 +167,7 @@
 
 ### 날짜 함정 (다시 확인)
 - 스케줄 실행은 KST 07시 조금 넘어 시작한다. 시스템 날짜(UTC)는 전날이니 파일 날짜는 반드시 `TZ=Asia/Seoul date` 로 정한다.
+- **Windows Git Bash 에서는 `TZ=Asia/Seoul date` 가 안 먹는다**(UTC 시각이 그대로 나옴. 2026-12-07 에 이걸 믿고 '새벽 1시라 아직 예약 전'이라고 잘못 답했다). Windows PC 에서는 `powershell -NoProfile -Command "Get-Date -Format 'yyyy-MM-dd HH:mm'"`(PC 시계가 한국 표준시) 로 시각을 본다.
 - 로컬 Hugo 확인은 07:30 전이면 새 글이 빠지므로 `--buildFuture` 를 붙여 본다. push 는 07:30 이후에.
 
 ### 티스토리에도 올리기
@@ -210,3 +211,7 @@
 - 같은 세션에서 JP 가 ben3d.ca GTA 6 렌더링 글로 써 달라고 해서 `2026-12-06-gta6-rendering-what-we-know.md` 를 씀(클라우드에서 직접). 티스토리에는 아직 안 올림.
 - ben3d.ca 는 클라우드 프록시가 curl 을 403 으로 막고, 이미지 주소는 WebFetch 도 PROVENANCE_REQUIRED 로 막혔다. 본문 WebFetch 로 받은 `ben3d.ca/api/images?...&hash=...` 주소를 그대로 썼고 직접 열어 확인은 못 했다.
 - 같은 세션 두 번째 요청: arXiv 2605.17557 신경망 헤어 G 버퍼 AA 논문 → `2026-12-06-neural-hair-gbuffer-antialiasing.md`. arXiv HTML 은 WebFetch 가 텍스트로만 돌려줘 그림 주소가 안 나온다. 프로젝트 페이지(theo-wu.github.io/NeuralHairGAA)는 처음엔 PROVENANCE_REQUIRED 였는데, 논문 제목으로 WebSearch 해서 결과에 나온 뒤 열렸다. teaser.jpeg, static.jpg 를 걸었고(curl 은 프록시 403 이라 직접 확인 못 함), 설명 그림 2장은 matplotlib 로 직접 그림(`static/images/tech-art/neural-hair-gbuffer-aa/`).
+
+### 2026-12-07 PSSR 글을 쓰며
+- SIGGRAPH Advances 발표 자료(PDF)는 크기가 커서 웹 읽기 도구가 못 읽는 경우가 있다(10MB 제한). 5MB 쯤인 PDF 는 저장된 파일을 PyMuPDF(`pip install pymupdf`, `import fitz`)로 `get_text()` 하면 발표자 노트 글자가 나온다. 슬라이드 그림은 글자로 안 나오니 개념 그림은 직접 만든다(`static/images/tech-art/pssr-upgrade/make_figures.py`, 글꼴은 'Malgun Gothic').
+- matplotlib 로 그림을 만들 때 로그 눈금의 마이너스 기호가 깨지면 눈금 글자를 직접 지정한다.
