@@ -26,3 +26,4 @@
 - 2026-12-06 | (요청 글) https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far | 2026-12-06-gta6-rendering-what-we-know.md
 - 2026-12-06 | (요청 글) https://arxiv.org/abs/2605.17557 | 2026-12-06-neural-hair-gbuffer-antialiasing.md
 - 2026-12-07 | (요청 글, SIGGRAPH 2026) https://advances.realtimerendering.com/s2026/content/siggraph2026_advances_dcraig_v1_0_publish.pdf | 2026-12-07-pssr-upgrade-siggraph2026.md
+- 2026-12-09 | https://gpfault.net/posts/roughness.html | 2026-12-09-what-is-roughness-really.md
