@@ -7,12 +7,19 @@ TISTORY_CROSSPOST.md 의 손 절차를 Playwright 로 옮긴 것이다.
     python automation/tistory_autopost.py --dry-run      # 발행 직전까지만 하고 취소
     python automation/tistory_autopost.py --file content/posts/2026-11-21-xxx.md   # 특정 글
     python automation/tistory_autopost.py --include-backlog   # 예전에 안 올린 글까지
+    python automation/tistory_autopost.py --ci           # GitHub Actions 용(.github/workflows/tistory.yml)
 
 - 로그인·비밀번호는 스크립트가 다루지 않는다. 로그인 정보(브라우저 프로필, 쿠키)는
   %LOCALAPPDATA%\\jpcorps-tistory 에만 두고 이 저장소(public)에는 절대 넣지 않는다.
 - 로그인이 풀려 있으면 로그인 창을 띄우고 JP 가 로그인할 때까지 기다린다(기본 30분).
 - 검사(그림이 다 뜨는지, 코드 블록 글자 수, 태그)가 하나라도 틀리면 발행하지 않고 알린다.
 - 기본은 '이미 올린 가장 최근 글보다 새로운 글'만 올린다. 밀린 글은 --include-backlog 나 --file 로.
+
+- --ci: GitHub Actions 에서 돈다. 쿠키는 환경 변수 TISTORY_COOKIES(저장소 Secret, cookies.json 내용 그대로)에서
+  읽고, 로그인이 풀려 있으면 기다리지 않고 종료 코드 2 로 끝난다(Actions 실패 메일 + 감시 이슈로 알게 됨).
+- automation/TISTORY_BY_CI 파일이 저장소에 있으면 티스토리 자동 게시는 Actions 담당이다.
+  그때 노트북 실행(--ci 없이, --file 없이)은 아무것도 안 하고 끝난다(같은 글이 두 번 올라가지 않게).
+  Actions 가 처음으로 발행에 성공하면 이 파일을 스스로 만든다. 노트북으로 되돌리려면 이 파일을 지운다.
 
 종료 코드: 0 성공(올릴 글 없음 포함), 1 오류, 2 로그인 필요(시간 초과).
 """
@@ -44,8 +51,10 @@ KST = dt.timezone(dt.timedelta(hours=9))
 REPO = Path(__file__).resolve().parent.parent
 NOTES = REPO / "automation" / "NOTES.md"
 POSTS_DIR = REPO / "content" / "posts"
-POSTED_RE = re.compile(r"^\s+- (\d{4}-\d{2}-\d{2}) (.+?) → /(\d+)\s*$")
+POSTED_RE = re.compile(r"^\s+- (\d{4}-\d{2}-\d{2}) (.+?) → /(\d+)(?:\s.*)?$")   # 뒤에 (메모) 가 붙어도 읽는다
 NOTES_ANCHOR = "- 이후 글은"
+CI_FLAG = REPO / "automation" / "TISTORY_BY_CI"
+CI = False   # --ci 로 켜짐
 
 DATA_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "jpcorps-tistory"
 PROFILE_DIR = DATA_DIR / "profile"
@@ -71,6 +80,9 @@ def log(msg: str) -> None:
 
 def notify(title: str, body: str) -> None:
     """Windows 알림 풍선. 실패해도 무시."""
+    if CI:
+        log(f"[알림] {title}: {body}")
+        return
     ps = (
         "Add-Type -AssemblyName System.Windows.Forms; Add-Type -AssemblyName System.Drawing;"
         "$n=New-Object System.Windows.Forms.NotifyIcon; $n.Icon=[System.Drawing.SystemIcons]::Information;"
@@ -221,6 +233,17 @@ def url_ok(url: str) -> bool:
 # ---------------------------------------------------------------- 브라우저
 
 def launch(pw, headless: bool):
+    if CI:
+        browser = pw.chromium.launch(headless=True)
+        ctx = browser.new_context(viewport={"width": 1400, "height": 900}, locale="ko-KR",
+                                  timezone_id="Asia/Seoul")
+        raw = os.environ.get("TISTORY_COOKIES", "").strip()
+        if raw:
+            try:
+                ctx.add_cookies(json.loads(raw))
+            except Exception as e:
+                log(f"TISTORY_COOKIES 를 못 읽음: {e}")
+        return ctx
     PROFILE_DIR.mkdir(parents=True, exist_ok=True)
     ctx = pw.chromium.launch_persistent_context(
         str(PROFILE_DIR), channel="chrome", headless=headless,
@@ -236,6 +259,8 @@ def launch(pw, headless: bool):
 
 
 def save_cookies(ctx) -> None:
+    if CI:
+        return   # Actions 에서는 Secret 을 바꿀 수 없으니 저장하지 않는다
     far = time.time() + 365 * 24 * 3600
     cookies = []
     for c in ctx.cookies():
@@ -455,7 +480,9 @@ def publish_one(page, post: dict, dry_run: bool) -> tuple[int, str] | None:
     num = max(nums)
 
     v = page.evaluate(VERIFY_JS, [num])
-    if norm(v["og"]) != norm(title) or v["imgs"] != len(src["imgs"]) or v["pre"] < len(src["pre"]):
+    # VERIFY_JS 는 jpcorps.com 그림만 센다(원문 출처 그림은 다른 주소라 빼고 비교)
+    own_imgs = sum(1 for s in src["imgs"] if "jpcorps.com" in (s or ""))
+    if norm(v["og"]) != norm(title) or v["imgs"] != own_imgs or v["pre"] < len(src["pre"]):
         raise RuntimeError(f"발행된 글 /{num} 검증 실패: {v}")
     log(f"발행 완료: {BLOG_URL}/{num}  (그림 {v['imgs']}장, pre {v['pre']}개)")
     return num, title
@@ -471,15 +498,25 @@ def record(post: dict, title: str, num: int) -> None:
     lines.insert(idx, new)
     NOTES.write_text("".join(lines), encoding="utf-8")
     git("add", str(NOTES.relative_to(REPO)))
+    if CI and not CI_FLAG.exists():
+        CI_FLAG.write_text("이 파일이 있으면 티스토리 자동 게시는 GitHub Actions(tistory.yml) 담당이다.\n"
+                           "노트북 tistory_autopost.py 는 --file 없이 부르면 아무것도 안 한다.\n"
+                           "노트북으로 되돌리려면 이 파일을 지운다.\n", encoding="utf-8")
+        git("add", str(CI_FLAG.relative_to(REPO)))
+        log("Actions 첫 발행 성공: TISTORY_BY_CI 를 만들어 노트북 자동 게시를 멈춘다.")
     git("commit", "-m", f"티스토리 자동 게시 기록: {title} → /{num}")
-    git("push")
+    try:
+        git("push")
+    except RuntimeError:
+        git("pull", "--rebase")
+        git("push")
     log("NOTES.md 기록 commit, push 완료.")
 
 
 # ---------------------------------------------------------------- main
 
 def main() -> int:
-    global _log_file
+    global _log_file, WAIT_DEPLOY_MIN
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--login", action="store_true", help="로그인 창만 띄우고 로그인되면 끝낸다")
     ap.add_argument("--dry-run", action="store_true", help="발행 창까지만 하고 취소한다")
@@ -491,9 +528,13 @@ def main() -> int:
     ap.add_argument("--no-pull", action="store_true", help="시작할 때 git pull 하지 않는다")
     ap.add_argument("--wait-deploy", type=int, default=20,
                     help="원본 주소가 200 이 될 때까지 기다리는 시간(분). push 직후 부를 때 배포를 기다린다")
+    ap.add_argument("--ci", action="store_true",
+                    help="GitHub Actions 용: 쿠키는 TISTORY_COOKIES 환경 변수, 로그인 대기·잠금·Windows 알림 없음")
     ap.add_argument("--background", action="store_true",
                     help="자기 자신을 따로 띄우고 바로 끝난다(글 쓰는 세션이 로그인 대기에 묶이지 않게)")
     args = ap.parse_args()
+    global CI
+    CI = args.ci
 
     if args.background:
         argv = [a for a in sys.argv[1:] if a != "--background"]
@@ -505,9 +546,12 @@ def main() -> int:
         print(f"백그라운드로 시작함 (pid {proc.pid}). 로그: {LOG_DIR}")
         return 0
 
+    if CI:
+        WAIT_DEPLOY_MIN = args.wait_deploy
+        return run(args)
+
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     _log_file = open(LOG_DIR / f"{dt.datetime.now(KST):%Y-%m-%d}.log", "a", encoding="utf-8")
-    global WAIT_DEPLOY_MIN
     WAIT_DEPLOY_MIN = args.wait_deploy
 
     if not args.login and not acquire_lock():
@@ -528,12 +572,19 @@ def run(args) -> int:
         try:
             if not args.no_pull:
                 git("pull", "--ff-only")
+            if not CI and not args.file and CI_FLAG.exists():
+                log("automation/TISTORY_BY_CI 가 있다: 티스토리 게시는 GitHub Actions 담당이라 노트북은 쉰다.")
+                return 0
 
             ctx = launch(pw, headless=not args.show)
             page = ctx.pages[0] if ctx.pages else ctx.new_page()
             if not logged_in(page):
                 ctx.close()
                 log("로그인이 풀려 있다.")
+                if CI:
+                    log("Actions 에서는 로그인할 수 없다. 노트북에서 --login 으로 다시 로그인하고 "
+                        "cookies.json 을 저장소 Secret TISTORY_COOKIES 에 다시 넣어야 한다.")
+                    return 2
                 if not wait_for_login(pw, args.login_wait):
                     notify("티스토리 자동 게시 중단", "로그인을 못 해서 오늘 글을 올리지 못했어요.")
                     return 2

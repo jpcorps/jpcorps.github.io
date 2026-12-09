@@ -1,0 +1,69 @@
+name: Tistory autopost
+# jpcorps.com 배포가 끝나면 새 테크니컬 아트 글을 티스토리(chulin28ho.tistory.com)에 올린다.
+# 로그인 쿠키는 저장소 Secret TISTORY_COOKIES (노트북 %LOCALAPPDATA%\jpcorps-tistory\cookies.json 내용).
+# 설정·쿠키 갱신 방법: automation/TISTORY_CROSSPOST.md 의 'GitHub Actions 로 올리기'.
+on:
+  workflow_run:
+    workflows: ["Deploy Hugo site to Pages"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "40 23 * * *"   # 매일 08:40 KST 안전망
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "이 글 하나만 올림 (예: content/posts/2026-12-09-what-is-roughness-really.md). 비우면 새 글 자동"
+        required: false
+        default: ""
+      dry_run:
+        description: "발행 직전까지만 (true/false)"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+concurrency:
+  group: tistory-autopost
+  cancel-in-progress: false
+jobs:
+  post:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check secret
+        id: s
+        env:
+          C: ${{ secrets.TISTORY_COOKIES }}
+        run: |
+          if [ -z "$C" ]; then echo "TISTORY_COOKIES Secret 이 없어서 건너뜀"; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == 'true'
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            content/posts
+            automation
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        if: steps.s.outputs.ok == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install
+        if: steps.s.outputs.ok == 'true'
+        run: |
+          pip install playwright==1.47.0 pyyaml
+          python -m playwright install --with-deps chromium
+      - name: Post to Tistory
+        if: steps.s.outputs.ok == 'true'
+        env:
+          TISTORY_COOKIES: ${{ secrets.TISTORY_COOKIES }}
+          FILE: ${{ github.event.inputs.file }}
+          DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898297+github-actions[bot]@users.noreply.github.com"
+          args="--ci --wait-deploy 15"
+          if [ -n "$FILE" ]; then args="$args --file $FILE"; fi
+          if [ "$DRY" = "true" ]; then args="$args --dry-run"; fi
+          python automation/tistory_autopost.py $args

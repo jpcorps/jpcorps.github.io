@@ -141,3 +141,20 @@ JP 가 글 경로·제목·태그를 다 줬을 때의 흐름이다. 다른 컴�
 ## 참고: 예전에 JP 가 만들어 둔 도구
 
 Google Drive 의 `youtube_to_gdocs` 폴더에 유튜브·논문 요약을 티스토리에 올리는 Playwright 도구(`tistory_publisher.py`)가 있다. 블로그 아이디(`chulin28ho`)와 "제목·본문을 채운 뒤 사람이 확인하고 발행" 흐름이 같다. 이 문서의 방식은 그 도구 대신 Claude in Chrome 으로 같은 일을 하는 것이다.
+
+## GitHub Actions 로 올리기 (2026-12-09, JP 요청: "장기쿠키로")
+
+노트북이 꺼져 있거나 로그인이 풀려 자동 게시가 자꾸 빠져서, 같은 스크립트를 GitHub Actions(`.github/workflows/tistory.yml`)에서도 돌릴 수 있게 했다.
+클라우드 Claude 세션은 프록시가 tistory.com·kakao.com 을 막고 로그인도 남지 않아서 못 올린다. Actions 는 GitHub 서버에서 돌아서 그 문제가 없다.
+
+- **언제 도나:** jpcorps.com 배포(Deploy Hugo site to Pages)가 성공할 때마다, 그리고 매일 08:40 KST 안전망. Actions 탭에서 'Tistory autopost' → Run workflow 로 손으로도 돌릴 수 있다(글 하나 지정, dry-run 가능).
+- **로그인:** 저장소 Secret `TISTORY_COOKIES` 에 노트북의 `%LOCALAPPDATA%\jpcorps-tistory\cookies.json` 내용을 그대로 넣는다. Secret 이 없으면 아무것도 안 하고 끝난다.
+- **장기 쿠키 만들기 (노트북에서, JP 가 직접):**
+  1. `python automation\tistory_autopost.py --login` → 뜬 창에서 카카오 로그인할 때 **'로그인 상태 유지'를 켠다.** (켜지 않으면 서버 쪽 세션이 금방 끝난다.)
+  2. PowerShell: `Get-Content "$env:LOCALAPPDATA\jpcorps-tistory\cookies.json" -Raw | gh secret set TISTORY_COOKIES -R jpcorps/jpcorps.github.io`
+     (gh 가 없으면 GitHub 저장소 Settings → Secrets and variables → Actions → New repository secret, 이름 `TISTORY_COOKIES`, 값에 파일 내용을 붙여 넣는다.)
+  3. Actions 탭에서 'Tistory autopost' 를 Run workflow 로 한 번 돌려 본다(처음엔 dry_run=true 를 권함).
+- **쿠키가 만료되면:** Actions 가 '로그인이 풀려 있다'로 실패(종료 코드 2)하고 GitHub 실패 메일이 간다. 10:00 감시(watchdog)도 티스토리 RSS 에 글이 없으면 이슈를 연다. 위 1, 2 를 다시 하면 된다. 스크립트가 쿠키 만료 시각을 1년 뒤로 늘려 저장하지만, 실제로 얼마나 버티는지는 카카오 서버가 정한다(아직 모름. 처음 만료되면 여기 적을 것).
+- **노트북과 겹치지 않게:** Actions 가 처음 발행에 성공하면 `automation/TISTORY_BY_CI` 파일을 만들어 commit 한다. 이 파일이 있으면 노트북 `tistory_autopost.py`(자동 모드)는 git pull 뒤 아무것도 안 하고 끝난다. `--file` 로 특정 글을 손으로 올리는 건 그대로 된다. 노트북으로 되돌리려면 이 파일을 지우고 Secret 을 지운다.
+- **카카오가 막을 수 있음:** GitHub 서버(해외 IP)에서 같은 쿠키를 쓰는 걸 카카오가 수상하게 보고 로그인을 풀 수도 있다. 자주 풀리면 이 방식은 접고 노트북으로 돌아간다.
+- 같은 날 고친 것: NOTES.md 의 '티스토리에 올린 글' 줄 끝에 (메모)가 붙으면 스크립트가 그 줄을 못 읽던 문제, 발행 뒤 검증에서 원문 출처 그림(jpcorps.com 이 아닌 주소)까지 세어 실패하던 문제.
