@@ -223,3 +223,4 @@
 - 2026-12-09: 위 알림 뒤 JP 가 "올려"라고 해서 클라우드에서 12-09 글을 씀: gpfault.net 'What is Roughness Really?' → `2026-12-09-what-is-roughness-really.md`. requests.md 맨 위 CDPR Cloj 강연은 유튜브가 클라우드에서 막히고(curl 403) 글로 정리된 자료도 검색에 없어 그대로 남겨 둠. 노트북이 오늘 따로 글을 올렸다면 12-09 글이 두 편이 될 수 있다.
 - 글감 찾기 요령: Graphics Programming Weekly 최근 호(jendrikillner.com/post/graphics-programming-weekly-issue-NNN/)를 web-fetch 로 읽으면 후보가 빨리 모인다. 12-09 기준 465호까지 봄. 남은 후보: 'Being Preemptive With UDIM Atlases'(real-mrbeam.github.io), 'SSS and The Tricky Play of Albedo Remapping'(LinkedIn, 열리는지 확인 필요).
 - 클라우드에는 Malgun Gothic 이 없다. matplotlib 글꼴 후보에 'Noto Sans CJK KR' 을 넣으면 된다. numpy 2.x 에는 np.trapz 가 없고 np.trapezoid 다. gpfault.net 이미지는 curl 이 프록시에 막혀 직접 확인 못 했고 web-fetch 로 읽은 본문의 주소를 그대로 씀.
+- 2026-12-10 07:17 KST: 클라우드 예약 작업(trig_01DYE2T2tp1LLuHajWfrsVkB)이 또 정해진 시각에 돌았다. CLAUDE.md 대로 매일 글은 노트북 몫이라 중복 방지로 글을 쓰지 않고 알림만 보냈다. 이 예약 작업은 아직 켜져 있다(끄는 건 JP 몫).
