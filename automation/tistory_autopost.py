@@ -279,8 +279,77 @@ def logged_in(page) -> bool:
     return page.url.startswith(BLOG_URL + "/manage")
 
 
+def _current_desktop_name() -> str:
+    """Windows 에서 현재 스레드가 속한 데스크톱 이름을 돌려준다(예: 'Default', 'exebox-...')."""
+    if sys.platform != "win32":
+        return "Default"
+    try:
+        import ctypes
+        u32 = ctypes.windll.user32
+        k32 = ctypes.windll.kernel32
+        hdesk = u32.GetThreadDesktop(k32.GetCurrentThreadId())
+        buf = ctypes.create_unicode_buffer(256)
+        need = ctypes.c_ulong(0)
+        if u32.GetUserObjectInformationW(hdesk, 2, buf, 512, ctypes.byref(need)):
+            return buf.value
+    except Exception:
+        pass
+    return "Default"
+
+
+def _login_on_default_desktop(timeout_min: int) -> bool:
+    """숨김 데스크톱(예: 에이전트 샌드박스 exebox-...)에서 돌 때 실제 화면(WinSta0\\Default)으로 로그인 창을 띄운다."""
+    import ctypes
+    from ctypes import wintypes
+
+    class STARTUPINFOW(ctypes.Structure):
+        _fields_ = [
+            ("cb", wintypes.DWORD), ("lpReserved", wintypes.LPWSTR),
+            ("lpDesktop", wintypes.LPWSTR), ("lpTitle", wintypes.LPWSTR),
+            ("dwX", wintypes.DWORD), ("dwY", wintypes.DWORD),
+            ("dwXSize", wintypes.DWORD), ("dwYSize", wintypes.DWORD),
+            ("dwXCountChars", wintypes.DWORD), ("dwYCountChars", wintypes.DWORD),
+            ("dwFillAttribute", wintypes.DWORD), ("dwFlags", wintypes.DWORD),
+            ("wShowWindow", wintypes.WORD), ("cbReserved2", wintypes.WORD),
+            ("lpReserved2", ctypes.POINTER(ctypes.c_byte)),
+            ("hStdInput", wintypes.HANDLE), ("hStdOutput", wintypes.HANDLE),
+            ("hStdError", wintypes.HANDLE),
+        ]
+
+    class PROCESS_INFORMATION(ctypes.Structure):
+        _fields_ = [
+            ("hProcess", wintypes.HANDLE), ("hThread", wintypes.HANDLE),
+            ("dwProcessId", wintypes.DWORD), ("dwThreadId", wintypes.DWORD),
+        ]
+
+    si = STARTUPINFOW()
+    si.cb = ctypes.sizeof(si)
+    si.lpDesktop = "WinSta0\\Default"
+    si.dwFlags = 0x00000001  # STARTF_USESHOWWINDOW
+    si.wShowWindow = 1       # SW_SHOWNORMAL
+    pi = PROCESS_INFORMATION()
+    cmd = f'"{sys.executable}" "{Path(__file__).resolve()}" --login --login-wait {timeout_min}'
+    ok = ctypes.windll.kernel32.CreateProcessW(
+        None, ctypes.create_unicode_buffer(cmd), None, None, False,
+        0x00000010, None, str(REPO), ctypes.byref(si), ctypes.byref(pi),
+    )
+    if not ok:
+        log(f"WinSta0\\Default 로그인 창 실행 실패 (err={ctypes.windll.kernel32.GetLastError()})")
+        return False
+    log(f"숨김 데스크톱 감지 → 실제 화면(WinSta0\\Default)에 로그인 창을 띄웠다(PID={pi.dwProcessId}).")
+    ctypes.windll.kernel32.WaitForSingleObject(pi.hProcess, (timeout_min + 2) * 60 * 1000)
+    code = wintypes.DWORD()
+    ctypes.windll.kernel32.GetExitCodeProcess(pi.hProcess, ctypes.byref(code))
+    ctypes.windll.kernel32.CloseHandle(pi.hProcess)
+    ctypes.windll.kernel32.CloseHandle(pi.hThread)
+    return code.value == 0
+
+
 def wait_for_login(pw, timeout_min: int) -> bool:
     """보이는 창을 띄워 JP 가 로그인하길 기다린다. Claude 도 스크립트도 비밀번호를 넣지 않는다."""
+    desk = _current_desktop_name()
+    if sys.platform == "win32" and desk.lower() != "default":
+        return _login_on_default_desktop(timeout_min)
     ctx = launch(pw, headless=False)
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
     page.goto(f"https://www.tistory.com/auth/login?redirectUrl={NEWPOST_URL}")

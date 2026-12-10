@@ -7,7 +7,9 @@
 - 테크니컬 아트 소개글을 쓸 때는 `automation/WRITING_GUIDE.md` 를 먼저 읽고 그대로 따른다.
 - 작업 전에 `automation/NOTES.md`(세션 간 공유 작업 노트: 지금까지 올린 글, 알게 된 함정과 요령)를 읽는다. 새로 알게 된 것은 거기에 덧붙인다.
 - "티스토리에 글 올려 줘" 처럼 이 블로그 글을 티스토리(chulin28ho.tistory.com)에 올리라는 요청을 받으면, 먼저 `automation/TISTORY_CROSSPOST.md` 를 읽고 그 방법대로 한다. 컴퓨터가 바뀌어도 같은 방식이다.
-  - 손으로 올릴 때는 지금 PC 의 Chrome(Claude in Chrome 도구, `mcp__claude-in-chrome__*` 를 ToolSearch 로 불러 씀)으로 올린다. 도구가 정말 없으면 오류 내용을 JP 에게 그대로 알린다.
+  - **배치 파일(`.bat`)을 만들거나 JP 에게 수동 터미널 실행을 시키지 말고 끝까지 자동으로 처리한다.**
+  - 어느 PC 에서든 `python automation/tistory_autopost.py --file <content/posts/...md>` 로 바로 올릴 수 있다(`%LOCALAPPDATA%\jpcorps-tistory\cookies.json` 재사용). 로그인이 풀려 있고 에이전트 셸이 Windows 숨김 데스크톱(`exebox-...`)에서 돌고 있어도, 스크립트가 자동으로 실제 화면(`WinSta0\Default`)에 Chrome 로그인 창을 띄워 JP 로그인 직후 바로 발행까지 이어서 끝낸다.
+  - 스크립트를 쓸 수 없는 환경에서 손으로 올릴 때만 Chrome(Claude in Chrome 도구, `mcp__claude-in-chrome__*` 를 ToolSearch 로 불러 씀)으로 올린다. 도구가 정말 없으면 오류 내용을 JP 에게 그대로 알린다.
 - **매일 글 쓰기와 티스토리 자동 게시는 노트북(항시 켜 두는 PC) 한 대에서만 돈다.** 노트북의 Claude 예약 작업이 07:17 에 `automation/DAILY_POST_TASK.md` 대로 글을 써서 push 하고, 이어서 `automation/tistory_autopost.py` 로 티스토리에 바로 올린다. 로그인이 풀려 있으면 노트북에 로그인 창이 뜨고, JP 가 로그인하면 바로 올라간다.
   - 노트북 설정(새로 하거나 다시 할 때): JP 가 "automation/LAPTOP_SETUP.md 읽고 그대로 해"라고 하면 그 문서대로 한다.
   - 티스토리 게시는 GitHub Actions(`.github/workflows/tistory.yml`)로도 할 수 있다(2026-12-09). Secret `TISTORY_COOKIES` 가 있고 `automation/TISTORY_BY_CI` 파일이 있으면 Actions 가 맡고 노트북은 쉰다. 자세한 건 `TISTORY_CROSSPOST.md` 의 'GitHub Actions 로 올리기'.

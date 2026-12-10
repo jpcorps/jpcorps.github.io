@@ -133,6 +133,7 @@ JP 가 글 경로·제목·태그를 다 줬을 때의 흐름이다. 다른 컴�
   - 로그인 대기 중 `time.sleep` 을 쓰면 Playwright 가 주소 변화를 못 받는다. `page.wait_for_timeout` 을 쓴다.
   - 티스토리 로그인 쿠키는 세션 쿠키라 브라우저를 닫으면 프로필에서 사라진다. 그래서 `cookies.json` 에 만료를 늘려 저장해 두고 다음 실행 때 되살린다.
   - dry-run 이 본문을 넣었다 지우면 임시저장 글이 생긴다. 다음 실행의 '이어서 작성' 창은 스크립트가 '취소'로 닫는다.
+  - (2026-12-10 추가) Antigravity 등 Windows 에이전트 셸이 숨김 데스크톱(`WinSta0\exebox-...`)에서 실행될 때 Chrome 로그인 창이 실제 화면에 안 보이는 문제가 있었다. `wait_for_login()` 이 현재 데스크톱이 `Default` 가 아니면 자동으로 `CreateProcessW(lpDesktop="WinSta0\\Default")` 로 실제 화면에 로그인 창을 띄우고 로그인 완료 뒤 이어서 발행하도록 고쳐 두었다. 따라서 어느 PC 에서든 배치 파일 없이 `python automation/tistory_autopost.py --file <글.md>` 만 바로 실행하면 끝까지 자동 처리된다.
 
 ## 하지 않는 것
 
