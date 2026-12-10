@@ -233,3 +233,4 @@
   - 2편: `content/posts/2026-12-10-unreal-dev-day-2-unreal-mcp.md` (`static/images/tech-art/unreal-dev-day-2-mcp/`, 36장)
   - 3편: `content/posts/2026-12-10-unreal-dev-day-3-physics-anim-mcp.md` (`static/images/tech-art/unreal-dev-day-3-anim/`, 33장)
   - 4편: `content/posts/2026-12-10-unreal-dev-day-4-lumen-troubleshooting.md` (`static/images/tech-art/unreal-dev-day-4-lumen/`, 29장)
+- 2026-12-11 07:17 KST: 클라우드 예약 작업(trig_01DYE2T2tp1LLuHajWfrsVkB)이 또 정해진 시각에 돌았다. 중복 방지로 글을 쓰지 않고 알림만 보냈다. 이 시각 저장소에 12-11 글은 아직 없다(노트북이 같은 시각에 쓰는 중일 수 있음). 이 예약 작업은 아직 켜져 있다(끄는 건 JP 몫).
