@@ -224,3 +224,8 @@
 - 글감 찾기 요령: Graphics Programming Weekly 최근 호(jendrikillner.com/post/graphics-programming-weekly-issue-NNN/)를 web-fetch 로 읽으면 후보가 빨리 모인다. 12-09 기준 465호까지 봄. 남은 후보: 'Being Preemptive With UDIM Atlases'(real-mrbeam.github.io), 'SSS and The Tricky Play of Albedo Remapping'(LinkedIn, 열리는지 확인 필요).
 - 클라우드에는 Malgun Gothic 이 없다. matplotlib 글꼴 후보에 'Noto Sans CJK KR' 을 넣으면 된다. numpy 2.x 에는 np.trapz 가 없고 np.trapezoid 다. gpfault.net 이미지는 curl 이 프록시에 막혀 직접 확인 못 했고 web-fetch 로 읽은 본문의 주소를 그대로 씀.
 - 2026-12-10 07:17 KST: 클라우드 예약 작업(trig_01DYE2T2tp1LLuHajWfrsVkB)이 또 정해진 시각에 돌았다. CLAUDE.md 대로 매일 글은 노트북 몫이라 중복 방지로 글을 쓰지 않고 알림만 보냈다. 이 예약 작업은 아직 켜져 있다(끄는 건 JP 몫).
+- 2026-12-10 저녁: JP 요청으로 언리얼 데브 데이 판교(2026-12-04) 강연 4부작을 기존 녹음 정리(`D:\googleDrive\언리얼_강연_정리\언리얼_강연_4부작_정리.md`)와 공식 발표 PDF 4종으로 보강해 4편으로 발행함. (녹음 오타였던 ROAR 를 공식 슬라이드 기준 Lore 로 교정, 슬라이드 이미지 총 131장 첨부)
+  - 1편: `content/posts/2026-12-10-unreal-dev-day-1-journey-to-ue6.md` (`static/images/tech-art/unreal-dev-day-1-ue6/`, 33장)
+  - 2편: `content/posts/2026-12-10-unreal-dev-day-2-unreal-mcp.md` (`static/images/tech-art/unreal-dev-day-2-mcp/`, 36장)
+  - 3편: `content/posts/2026-12-10-unreal-dev-day-3-physics-anim-mcp.md` (`static/images/tech-art/unreal-dev-day-3-anim/`, 33장)
+  - 4편: `content/posts/2026-12-10-unreal-dev-day-4-lumen-troubleshooting.md` (`static/images/tech-art/unreal-dev-day-4-lumen/`, 29장)

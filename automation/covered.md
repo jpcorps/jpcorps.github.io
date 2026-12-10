@@ -27,3 +27,7 @@
 - 2026-12-06 | (요청 글) https://arxiv.org/abs/2605.17557 | 2026-12-06-neural-hair-gbuffer-antialiasing.md
 - 2026-12-07 | (요청 글, SIGGRAPH 2026) https://advances.realtimerendering.com/s2026/content/siggraph2026_advances_dcraig_v1_0_publish.pdf | 2026-12-07-pssr-upgrade-siggraph2026.md
 - 2026-12-09 | https://gpfault.net/posts/roughness.html | 2026-12-09-what-is-roughness-really.md
+- 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 1편 — 박창현) 언리얼 엔진 6로의 여정: UE와 UEFN | 2026-12-10-unreal-dev-day-1-journey-to-ue6.md
+- 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 2편 — 윤준기) 언리얼 엔진 MCP: 원리부터 확장까지 | 2026-12-10-unreal-dev-day-2-unreal-mcp.md
+- 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 3편 — 권오찬) 물리 애니메이션과 키프레임 폴리싱 | 2026-12-10-unreal-dev-day-3-physics-anim-mcp.md
+- 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 4편 — 이재호) 루멘: 원리부터 문제 해결까지 | 2026-12-10-unreal-dev-day-4-lumen-troubleshooting.md
