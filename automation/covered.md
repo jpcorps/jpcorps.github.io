@@ -33,3 +33,4 @@
 - 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 4편 — 이재호) 루멘: 원리부터 문제 해결까지 | 2026-12-10-unreal-dev-day-4-lumen-troubleshooting.md
 - 2026-12-12 | https://x.com/ozeleq/status/2131441451301237129 | 2026-12-12-hsv-gradient-test.md
 - 2026-12-12 | https://x.com/r2turnhalftrue/status/2131014998969483684 | 2026-12-12-line-boil-test.md
+- 2026-12-12 | https://x.com/keebar_techArt/status/2130811158164799957 | 2026-12-12-fire-y-delay-test.md
