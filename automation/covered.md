@@ -34,3 +34,4 @@
 - 2026-12-12 | https://x.com/ozeleq/status/2131441451301237129 | 2026-12-12-hsv-gradient-test.md
 - 2026-12-12 | https://x.com/r2turnhalftrue/status/2131014998969483684 | 2026-12-12-line-boil-test.md
 - 2026-12-12 | https://x.com/keebar_techArt/status/2130811158164799957 | 2026-12-12-fire-y-delay-test.md
+- 2026-12-12 | https://x.com/anxuanng/status/2131260187331969531 | 2026-12-12-foil-uv-unwrapper-test.md
