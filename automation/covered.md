@@ -31,3 +31,4 @@
 - 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 2편 — 윤준기) 언리얼 엔진 MCP: 원리부터 확장까지 | 2026-12-10-unreal-dev-day-2-unreal-mcp.md
 - 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 3편 — 권오찬) 물리 애니메이션과 키프레임 폴리싱 | 2026-12-10-unreal-dev-day-3-physics-anim-mcp.md
 - 2026-12-10 | (요청 글, 언리얼 데브 데이 판교 4편 — 이재호) 루멘: 원리부터 문제 해결까지 | 2026-12-10-unreal-dev-day-4-lumen-troubleshooting.md
+- 2026-12-12 | https://x.com/ozeleq/status/2131441451301237129 | 2026-12-12-hsv-gradient-test.md
