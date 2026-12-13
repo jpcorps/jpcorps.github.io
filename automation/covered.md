@@ -37,3 +37,8 @@
 - 2026-12-12 | https://x.com/anxuanng/status/2131260187331969531 | 2026-12-12-foil-uv-unwrapper-test.md
 - 2026-12-12 | https://x.com/oliviscusAI/status/2130496572550988100 | 2026-12-12-sculta-vs-blender-test.md
 - 2026-12-12 | https://x.com/BeyondTheBoxCN/status/2131237546239640035 | 2026-12-12-lightning-uv-distort-test.md
+- 2026-12-12 | https://x.com/Jam2go/status/2130328216372199765 | 2026-12-12-gta6-retroreflection-test.md
+- 2026-12-12 | https://x.com/aiiii498/status/2130876183000883370 | 2026-12-12-living-ascii-test.md
+- 2026-12-12 | https://x.com/nayuengin/status/2130257079575154932 | 2026-12-12-pixelcore-test.md
+- 2026-12-12 | https://x.com/r4nM4_64/status/2131405339463762232 | 2026-12-12-2d-fluid-fake-3d-test.md
+- 2026-12-13 | https://x.com/themikepan/status/2131644452645290267 | 2026-12-13-grazing-roughness-test.md
