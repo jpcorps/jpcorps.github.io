@@ -42,3 +42,7 @@
 - 2026-12-12 | https://x.com/nayuengin/status/2130257079575154932 | 2026-12-12-pixelcore-test.md
 - 2026-12-12 | https://x.com/r4nM4_64/status/2131405339463762232 | 2026-12-12-2d-fluid-fake-3d-test.md
 - 2026-12-13 | https://x.com/themikepan/status/2131644452645290267 | 2026-12-13-grazing-roughness-test.md
+- 2026-12-13 | https://x.com/koguGameDev/status/2131315359429136642 | 2026-12-13-nanobanana-uv-repaint-test.md
+- 2026-12-13 | https://x.com/xikhar/status/2130848466171744501 | 2026-12-13-nanobanana-sketch-terrain-test.md
+- 2026-12-13 | https://x.com/JungleSilicon/status/2131155850098299318 | 2026-12-13-nanobanana-cliff-eye-test.md
+- 2026-12-13 | https://x.com/Cayden970207/status/2131621317070012889 | 2026-12-13-nanobanana-pixel-sprite-test.md
