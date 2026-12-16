@@ -48,3 +48,4 @@
 - 2026-12-13 | https://x.com/Cayden970207/status/2131621317070012889 | 2026-12-13-nanobanana-pixel-sprite-test.md
 - 2026-12-14 | https://arxiv.org/abs/2611.39169 | 2026-12-14-holder-dither-artistic-hatching.md
 - 2026-12-16 | https://x.com/monokraum/status/2130612525477642364 | 2026-12-16-ign-lidar-terrain-test.md
+- 2026-12-16 | https://x.com/Bk23544/status/2132438735132484026 | 2026-12-16-grass-horizon-culling-test.md
