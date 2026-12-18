@@ -269,3 +269,9 @@
 - 이 클라우드 세션에서는 moderngl EGL 이 안 된다(libEGL 없음). `xvfb-run -a python3 ...` 로 X 디스플레이를 띄우고 `moderngl.create_standalone_context()`(GLX) 를 쓰면 된다.
 - 코흐 곡선을 "가운데 좌우 접기 + 1/3 지점 120도 선 접기 + 3배" 로 접으면, 선분 3,072개(레벨 5)를 다 잰 거리와 float 오차(4e-7) 안에서 같았다. 원문(삼각형 조각 접기)은 모서리에서 과소 추정으로 정정됨.
 - mattkeeter.com 은 프록시가 curl 을 막는다(403). 원문 그림 주소는 WebFetch 가 알려 준 상대 경로(best.png)를 붙여 썼다.
+
+### 2026-12-19 데일리 글 (Crosslight Hull 그림자)
+- 메인 채팅이 아침에 띄운 스레드 세션이 씀(루틴은 push 가 안 돼서 12-18 부터 이 방식). requests.md 의 Digital Dragons 강연 3편은 여전히 유튜브라 남겨 둠.
+- 글감: GPW 467호 'Crosslight Hull'(firstfinal.studio). 페이지에 저자·날짜 없음, 본문 img 없음(og-card.png 만). firstfinal.studio 는 curl 이 프록시 403 이라 og-card 주소는 직접 확인 못 함. 워프 공식, 77광선 식의 A·B, 절두체 밖 그림자 처리, 시간 측정(ms)은 원문에 없음. 지어내지 말 것.
+- 그림 4장 직접 만듦(`static/images/tech-art/crosslight-hull/make_figures.py`, 실행 수 초, scipy 필요). 측정: CSM 4단 꼭 맞춘 상자 사용률 60~100%(해 높이 24도), 흔들림 막는 구 상자 14~36%. 2D 장난감(워프는 '카메라를 s 만큼 뒤로 물린 원근'이라는 내 가정)에서 s=12 m 한 면 1024칸이 2 m 에서 CSM 1024²×4 와 같은 1.4 cm, 90 m 에서는 72 cm 대 18.5 cm.
+- 이 세션은 클라우드 컨테이너에 matplotlib 가 없어 pip 설치, 한글 글꼴은 fonts-noto-cjk 설치로 해결.
