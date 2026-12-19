@@ -285,3 +285,8 @@
 - 얇은 리본 텍셀에선 H6(0.131)가 H4(0.126)보다 나쁨: 두께 기준 투영이라 투과량 기준 개선 보장 없음, 엉뚱한 밝은 줄.
 - 글의 GLSL h6Thickness 는 렌더 셰이더에 넣어 행렬 버전과 비교, 최대 차이 1/255.
 - 원글 이미지는 pbs.twimg.com 직접 링크(클라우드 curl 막힘, JP 크롬으로 확인).
+### 2026-12-19 텐센트 SIGGRAPH Asia 2026 / NDGI 글 (JP 요청, 데일리와 별개)
+- 텐센트 발표 3개(Motus, MagicLomix 3DGS 엔진, MagicDawn NDGI) 중 논문이 있는 건 NDGI(CVPR 2026, arXiv 2604.12625)뿐. 나머지는 기사·부스뿐이라 수치 근거가 없다.
+- 클라우드에서 torch 는 PyPI 의 `pip install torch` 로 깔린다(download.pytorch.org 는 프록시가 막음). matplotlib 도 pip 로 설치. 한글 글꼴이 없어 그림 글자는 영어.
+- 축소판 실험(`static/images/tech-art/tencent-ndgi/ndgi_toy.py`, CPU 몇 분): 128 타일 26장 → 36KB(0.68bpp)에서 BC 흉내 학습 43.8dB, 학습 뒤 BC 33.1dB, 4장 보간 19dB. 학습 안 한 13:30 은 신경망 29.5dB < 두 장 섞기 37.0dB.
+- magicdawn.tencent.com, img.3dmgame.com, arxiv.org 는 curl 이 프록시 403. 원문 그림 주소는 WebFetch 로 읽은 본문 주소를 그대로 썼고 직접 열어 확인은 못 함.

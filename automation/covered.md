@@ -53,3 +53,4 @@
 - 2026-12-19 | https://firstfinal.studio/media/demos/crosslight-hull/index.html | 2026-12-19-crosslight-hull-sun-shadow-test.md
 - 2026-12-19 | (요청 글) https://www.youtube.com/watch?v=w8X0OAPVtHE | 2026-12-19-cdpr-cloj-multilayer-cloth.md
 - 2026-12-19 | https://x.com/guycalledfrank/status/2133894023475830813 | 2026-12-19-sh6-thickness-baking-test.md
+- 2026-12-19 | https://arxiv.org/abs/2604.12625 | 2026-12-19-tencent-siggraph-asia-2026-ndgi.md
