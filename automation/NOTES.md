@@ -269,3 +269,9 @@
 - 이 클라우드 세션에서는 moderngl EGL 이 안 된다(libEGL 없음). `xvfb-run -a python3 ...` 로 X 디스플레이를 띄우고 `moderngl.create_standalone_context()`(GLX) 를 쓰면 된다.
 - 코흐 곡선을 "가운데 좌우 접기 + 1/3 지점 120도 선 접기 + 3배" 로 접으면, 선분 3,072개(레벨 5)를 다 잰 거리와 float 오차(4e-7) 안에서 같았다. 원문(삼각형 조각 접기)은 모서리에서 과소 추정으로 정정됨.
 - mattkeeter.com 은 프록시가 curl 을 막는다(403). 원문 그림 주소는 WebFetch 가 알려 준 상대 경로(best.png)를 붙여 썼다.
+
+### 2026-12-19 데일리 글 (크로스라이트 헐 해 그림자)
+- 10:43 루틴이 같은 글감으로 썼지만 push 권한이 없어 실패, 글도 안 남음. JP 요청("여기서 올려")으로 채널 스레드가 처음부터 다시 씀.
+- 원문은 GPW 467호의 FirstFinal Studio 인터랙티브 페이지. 공식·소스 코드·날짜가 없다. 휨 공식(z/(z+k), k=12m 고정)과 벽마다 같은 폭 나누기는 내 해석. 그림 6장은 numpy+matplotlib 로 직접 계산(`static/images/tech-art/crosslight-hull/make_figures.py`, 실행 약 40초, pip 로 matplotlib 설치 필요).
+- 측정: 해가 옆·뒤 35도면 3m 텍셀 0.35에서 0.6cm(CSM 1024×4 는 2.4cm), 픽셀은 절반. 해가 앞쪽 10도면 맨 끝 벽 하나만 남아 14.6cm 로 평평(6배 나쁨). CSM 시야 안 텍셀 26에서 38%, 보이는 땅 9%. 크로스라이트 보이는 땅 56에서 66%.
+- 이 클라우드 세션에서 jpcorps.com 은 프록시가 막는다(403). 배포 확인은 GitHub Actions 결과로 함.
