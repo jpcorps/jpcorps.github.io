@@ -10,6 +10,5 @@ JP 요청(2026-12-07): gamemakers.jp 의 Digital Dragons 2026 강연 영상 소�
 - **강연 내용을 끝내 못 읽으면 기사만 보고 지어내지 않는다.** 그 항목은 남겨 두고 그날은 평소대로 다른 글감으로 쓰며, NOTES.md 에 사정을 적는다.
 - 글머리 원문 표기에 강연 영상 링크, 연사, 행사(Digital Dragons 2026, 폴란드 크라쿠프, 2026년 5월 17일부터 19일), 소식을 알려 준 gamemakers.jp 기사를 함께 밝힌다.
 
-1. CD PROJEKT RED 「Cloj: Multi-Layer Cloth on Joints Simulation System」 — 겹쳐 입은 옷을 관절(조인트)로 시뮬레이션하는 시스템. https://www.youtube.com/watch?v=w8X0OAPVtHE
-2. Bloober Team, PixelAnt Games 「Mastering the Hardware: Porting "Cronos" to Nintendo Switch 2」 — UE5 호러 게임 Cronos: The New Dawn 의 Switch 2 이식, 렌더링 최적화와 DLSS. https://www.youtube.com/watch?v=XsTl03vJifk
-3. 「1 Hour GPU Optimization Course」 — GPU 파이프라인 동작, 프로파일러로 병목 찾기, 실제 프로젝트 사례. https://www.youtube.com/watch?v=WJU_wdsyr2w
+1. Bloober Team, PixelAnt Games 「Mastering the Hardware: Porting "Cronos" to Nintendo Switch 2」 — UE5 호러 게임 Cronos: The New Dawn 의 Switch 2 이식, 렌더링 최적화와 DLSS. https://www.youtube.com/watch?v=XsTl03vJifk
+2. 「1 Hour GPU Optimization Course」 — GPU 파이프라인 동작, 프로파일러로 병목 찾기, 실제 프로젝트 사례. https://www.youtube.com/watch?v=WJU_wdsyr2w
