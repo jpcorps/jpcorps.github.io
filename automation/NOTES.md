@@ -291,3 +291,11 @@
 - 클라우드에서 torch 는 PyPI 의 `pip install torch` 로 깔린다(download.pytorch.org 는 프록시가 막음). matplotlib 도 pip 로 설치. 한글 글꼴이 없어 그림 글자는 영어.
 - 축소판 실험(`static/images/tech-art/tencent-ndgi/ndgi_toy.py`, CPU 몇 분): 128 타일 26장 → 36KB(0.68bpp)에서 BC 흉내 학습 43.8dB, 학습 뒤 BC 33.1dB, 4장 보간 19dB. 학습 안 한 13:30 은 신경망 29.5dB < 두 장 섞기 37.0dB.
 - magicdawn.tencent.com, img.3dmgame.com, arxiv.org 는 curl 이 프록시 403. 원문 그림 주소는 WebFetch 로 읽은 본문 주소를 그대로 썼고 직접 열어 확인은 못 함.
+
+### 2026-12-20 데일리 글 (Cronos 스위치 2 이식 강연, requests.md 요청 글)
+- 채널 스레드가 씀. 유튜브는 클라우드에서 막혀 JP PC 크롬으로 열었다. 이번엔 '스크립트' 버튼을 누르면 `ytd-transcript-segment-renderer`/`transcript-segment-view-model` 333개가 바로 나왔다(innerText 를 950자씩 배열로 나눠 받음).
+- **유튜브를 JP PC 크롬으로 열면 영상이 자동 재생돼 JP 컴퓨터에서 소리가 난다(JP 가 "왜 말하냐"고 함).** 열자마자 JS 로 `document.querySelector('video').muted=true; .pause()` 하고, 자막을 읽었으면 탭을 바로 닫는다.
+- 발표 PDF 는 강연 끝 QR 코드로만 공개돼 못 구함. 그림 4장은 직접 계산(`static/images/tech-art/cronos-switch2/make_figures.py`, numpy+matplotlib, 몇 초).
+- 이 클라우드 세션에는 한글 글꼴 'WenQuanYi Zen Hei' 가 있어 matplotlib 그림에 한글을 쓸 수 있었다(matplotlib 는 pip 설치 필요). i.ytimg.com 썸네일은 프록시 403.
+- 모형 결과: 집 144채, 묶음 경계 12번 검사 → 96채 그림, 집마다 118번 검사 → 20채. 동적 해상도(3프레임 지연) 장면 급변 시 최대 60ms, 22프레임 초과, 고정 해상도는 픽셀 비율 0.42 로 초과 없음.
+- requests.md 남은 항목: 1시간 GPU 최적화 강좌(WJU_wdsyr2w) 하나.
