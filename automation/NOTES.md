@@ -308,4 +308,4 @@
 ### 2026-12-22 OpenAI GPT-Ada 게임 개발 글 (JP 요청, 데일리와 별개)
 - 원문 OpenAI 블로그(2026-12-21). 수치 확인: 4시간은 '나무 투구'(아티스트면 며칠), '꼬박 한 주'는 그 정도 디테일 에셋 일반, 오리는 큰 조각 16 + 작은 조각 37, 이후 약 600개. "1주일 일을 4시간에"로 합쳐 말하면 틀림.
 - cdn.openai.com, images.ctfassets.net 은 이 클라우드 세션에서 프록시 403. 원문 그림 주소(스카이, 다락방)는 WebFetch 본문에서 읽은 그대로 썼고 직접 열어 확인은 못 함. 대표 이미지는 직접 만든 그림.
-- 그림 4장 직접(`static/images/tech-art/gpt-ada-game-dev/make_figures.py`, numpy+matplotlib, 한글 글꼴 WenQuanYi, 몇 초).
+- 그림 10장 직접(`static/images/tech-art/gpt-ada-game-dev/make_figures.py`, `make_figures2.py`, numpy+matplotlib, 한글 글꼴 WenQuanYi, 몇 초).

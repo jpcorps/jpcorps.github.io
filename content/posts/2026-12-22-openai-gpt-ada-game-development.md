@@ -41,6 +41,9 @@ image: "/images/tech-art/gpt-ada-game-dev/grain_continuity.png"
 모델이 답을 내기 전에 얼마나 오래, 많이 생각하게 할지 정하는 손잡이라고 보시면 됩니다.
 가장 가벼운 단계부터 가장 무거운 단계까지 있고, 길게는 12시간 동안 한 작업을 계속 붙잡고 있게 할 수도 있다고 합니다.
 
+![추론 강도 단계](/images/tech-art/gpt-ada-game-dev/effort_levels.png)
+*원문에 나온 추론 강도 단계와 계속 실행 시간입니다. 오래 생각할수록 결과가 좋아진다는 게 원문 주장이고, 시간과 비용이 늘어나는 건 당연한 뒷면이지요. 제가 직접 그린 도식입니다.*
+
 ## 게임 1: 애니메이션을 게임으로, CRITTERZ
 
 첫 번째는 CRITTERZ 라는 애니메이션 단편이 원작입니다.
@@ -55,14 +58,28 @@ GPT-Ada 가 맡은 일을 원문에서 추려 보면 이렇습니다.
 - 스카이가 지나가면 풀이 휘는 셰이더, 호수의 반사
 - 속도에 따라 바람과 중력이 달리 먹는 글라이더 물리
 
+이 중 두 가지는 원리가 간단해서 그림으로 보면 금방 이해됩니다.
+
+![캐릭터가 지나갈 때 휘는 풀](/images/tech-art/gpt-ada-game-dev/grass_bend.png)
+*지나가면 휘는 풀의 원리입니다. 셰이더가 풀잎마다 캐릭터와의 거리를 재서, 가까운 풀일수록 바깥쪽으로 더 많이 눕힙니다. 풀잎을 하나하나 물리로 계산하는 게 아니라 그림 단계에서 휘어 보이게만 하는 거라 가볍습니다. 제가 직접 그린 그림입니다.*
+
+![글라이더 속도와 양력](/images/tech-art/gpt-ada-game-dev/glider_lift.png)
+*글라이더 물리의 뼈대입니다. 날개가 받는 들림 힘(양력)은 속도의 제곱에 비례해서, 느리면 무게를 못 이기고 가라앉고 빠르면 떠오릅니다. 여기에 바람 방향을 더하면 "속도에 따라 바람과 중력이 다르게 먹는" 느낌이 나지요. 원문의 실제 수식은 공개되지 않아 원리만 제가 그렸습니다.*
+
 재미있는 건 툴 얘기입니다.
 Codex 로 **Character Studio** 라는 표정 편집 툴을 따로 만들었다고 합니다.
 눈썹, 눈꺼풀, 입을 따로따로 움직여 보고 표정 후보끼리 비교하는 툴이지요.
+
+![Character Studio 화면](https://images.ctfassets.net/kftzwdyauwt9/1ywJwFJ3cXyiyMXx7CQX0P/1fc493e973a231e095bcb7a2d81a6107/96420aeeab47b267ac7b63c22605582c.jpg?w=3840&q=50&fm=webp)
+*Codex 로 만든 표정 편집 툴 Character Studio 의 영상 첫 장면. 아티스트가 표정을 부위별로 만져 보는 용도입니다. (출처: [원문](https://openai.com/index/next-generation-game-development/))*
 
 미션을 짜는 툴도 만들었습니다.
 3D 지도 위에 스카이의 모험 경로를 그리고, 캐릭터를 놓고, 대사를 쓰는 툴입니다.
 폭포 뒤 부서진 발판, 거미 동굴, 뿌리 벽 같은 관문을 배치했고, 지도와 설명을 넘긴 지 한 시간 뒤에 퀘스트를 실제로 플레이했다고 하네요.
 프로토타입 전체는 약 2주가 걸렸다고 합니다.
+
+![미션 지도 툴이 하는 일](/images/tech-art/gpt-ada-game-dev/mission_map.png)
+*미션 툴이 하는 일을 그려 봤습니다. 관문 이름은 원문 예시에서 가져왔고, 위치와 순서는 제가 임의로 놓은 것입니다. 레벨 디자이너가 화이트보드에 그리던 걸 엔진 안에서 바로 퀘스트로 만드는 셈이지요.*
 
 ## 게임 2: 스테이플러가 집을 먹는 게임, Bite Size Town
 
@@ -75,6 +92,9 @@ Codex 로 **Character Studio** 라는 표정 편집 툴을 따로 만들었다�
 
 > 스테이플러로 시작해서, 물건을 한 입씩 베어 물며 커지다가, 마지막엔 집이 입에 들어갈 만큼 커지는 게임.
 
+![커질수록 한 입 거리가 바뀌는 모습](/images/tech-art/gpt-ada-game-dev/bite_scale.png)
+*게임 구조를 그림으로 풀어 봤습니다. 중간 단계 크기와 먹는 물건은 이해를 돕기 위해 제가 붙인 예시입니다.*
+
 ![Bite Size Town 의 햇빛 드는 다락방](https://images.ctfassets.net/kftzwdyauwt9/5jtohKcaFNWxpsq470aURO/d856ae8bb74fd01f93ba88be23a21e8a/bc76e4e432a6c1812b1fac0bd5d44e5f.jpg?w=3840&q=50&fm=webp)
 *Bite Size Town 의 다락방 장면. 여기 있는 물건이 전부 깨물리고 부서져야 합니다. (출처: [원문](https://openai.com/index/next-generation-game-development/))*
 
@@ -86,6 +106,9 @@ Codex 로 **Character Studio** 라는 표정 편집 툴을 따로 만들었다�
 
 원문의 대표 예시는 나무로 된 오리 장난감입니다.
 GPT-Ada 가 디자인 참고 그림을 보고 오리 모델을 만들고, 그걸 큰 조각 16개와 작은 조각 37개로 나눴다고 합니다.
+
+![큰 조각과 작은 조각 두 단계로 나누기](/images/tech-art/gpt-ada-game-dev/fracture_levels.png)
+*조각을 두 단계로 나누는 이유를 그려 봤습니다. 살짝 물면 큰 조각 몇 개만 떨어지고, 세게 부서지는 곳만 작은 조각으로 더 잘게 깨지게 하는 거지요. 오리 대신 타원으로 그렸고, 조각 수(16개, 37개)만 원문에 맞췄습니다.*
 
 "그냥 쪼개면 되는 거 아니야?" 싶지요.
 저도 처음 파괴 효과를 만들 때 그렇게 생각했다가 크게 데었습니다 (...)
@@ -137,6 +160,9 @@ GPT-Ada 가 디자인 참고 그림을 보고 오리 모델을 만들고, 그걸
 
 원문 뒷부분에는 GPT-Ada 를 단계별로 쓰는 예시도 있습니다.
 페럿(족제비 비슷한 동물) 우주비행사 같은 캐릭터를 2D 그림 한 장에서 시작해 이렇게 끌고 갑니다.
+
+![페럿 우주비행사 콘셉트 아트](https://cdn.openai.com/ctf-cdn/86171526-9d1e-4a03-b9ec-04ba2f110df8/2afb5e3b9d3505849fff86ed6cf8ee10.jpg)
+*출발점이 되는 2D 콘셉트 아트. 이 그림 한 장과 지시문이 1단계의 입력입니다. (출처: [원문](https://openai.com/index/next-generation-game-development/))*
 
 ![원문 예시의 세 단계](/images/tech-art/gpt-ada-game-dev/three_stages.png)
 *원문 예시를 세 단계로 정리했습니다. GLB 는 모델, 재질, 뼈대, 애니메이션을 한 파일에 담는 3D 파일 형식입니다. 제가 직접 그린 도식입니다.*
