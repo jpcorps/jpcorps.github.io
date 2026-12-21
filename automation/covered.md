@@ -56,3 +56,4 @@
 - 2026-12-19 | https://arxiv.org/abs/2604.12625 | 2026-12-19-tencent-siggraph-asia-2026-ndgi.md
 - 2026-12-20 | (요청 글, Digital Dragons 2026 Cronos 스위치 2 이식) https://www.youtube.com/watch?v=XsTl03vJifk | 2026-12-20-cronos-switch2-port-digital-dragons.md
 - 2026-12-21 | https://x.com/ZicoreNeo/status/2133893869582352856 | 2026-12-21-swash-browser-beach-test.md
+- 2026-12-22 | (JP 요청 글) https://openai.com/index/next-generation-game-development/ | 2026-12-22-openai-gpt-ada-game-development.md
