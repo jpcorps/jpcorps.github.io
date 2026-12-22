@@ -329,3 +329,4 @@
   - 원문 그림: gamemakers 기사에 007 그림이 없고 슬라이드 그림은 걸 주소가 없어 원문 그림은 넣지 않았다.
   - 12-22 JP: 원문 그림 걸 주소가 없으면 유튜브 영상을 넣으라 해서 007·서브노티카 2 글에 {{< youtube >}} 임베드 추가. WRITING_GUIDE 에도 적음.
 - 2026-12-22 밤: GPC 2026 킵퍼 Essence(SDF 모프) 글 `2026-12-22-gpc-2026-keeper-essence-sdf-morphing.md`. 슬라이드 PDF 는 WebFetch 로 읽어도 글자가 적어(그림 위주) 내용이 얇았고, 자료는 JP Chrome 으로 유튜브 스크립트 패널을 JS 로 열어 읽음(한국어 UI 라 버튼 글자가 '스크립트', '더보기'; javascript_tool 은 문자열 1000자에서 잘리니 950자 조각 배열로 돌려받기). gamemakers 기사엔 킵퍼가 없어 원문 그림은 유튜브 임베드만. 그림 7장 `static/images/tech-art/gpc2026-keeper-essence/make_figures.py`.
+- 2026-12-23 새벽: GPC 2026 어쌔신 크리드 블랙 플래그 RTGI 글 `2026-12-22-gpc-2026-ac-black-flag-rtgi.md`. 자료는 WebFetch PDF 요약 + JP Chrome 유튜브 스크립트(킵퍼와 같은 방법). 그림 7장 `static/images/tech-art/gpc2026-acbf-rtgi/make_figures.py`. 슬라이드 숫자(ms)는 그대로 옮기고 그림만 새로 그림.

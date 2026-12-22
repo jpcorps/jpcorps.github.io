@@ -61,3 +61,4 @@
 - 2026-12-22 | (JP 요청 글) https://www.youtube.com/watch?v=B7DrWWKunHs , GPC 2026 서브노티카 2 물속 조명 발표 | 2026-12-22-gpc-2026-subnautica2-underwater-lighting.md
 - 2026-12-22 | (JP 요청 글) GPC 2026 007 First Light Frame Breakdown (https://graphicsprogrammingconference.com/archive/2026/ , https://www.youtube.com/watch?v=lWB1oqMiWME) | 2026-12-22-gpc-2026-007-first-light-frame-breakdown.md
 - 2026-12-22 | https://graphicsprogrammingconference.com/archive/2026/ (Essence, Keeper, Oliver Franzke) | 2026-12-22-gpc-2026-keeper-essence-sdf-morphing.md
+- 2026-12-22 | https://graphicsprogrammingconference.com/archive/2026/ (From Sakai to Havana, AC Black Flag Resynced RTGI, Eric Charpenay, https://www.youtube.com/watch?v=5OwRHTo8ho8) | 2026-12-22-gpc-2026-ac-black-flag-rtgi.md
