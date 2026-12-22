@@ -317,3 +317,4 @@
 - GPC 슬라이드 PDF(static.graphicsprogrammingconference.com)와 gamemakers.jp 는 클라우드 curl 이 프록시 403. WebFetch 도 PDF 가 너무 커서 실패. 해결: 아카이브 페이지의 Google Drive 링크를 클라우드 브라우저로 열고(창 1920x992, 50% 확대), 문서 클릭 후 PageDown 을 여러 번 누르고 browser_snapshot(ref=문서, offset) 으로 렌더된 쪽 글자를 읽으면 된다. 그림만 있는 쪽은 글자가 없다.
 - 서브노티카 2 발표는 PPTX 220MB 라 못 읽고 기사 요약 기준으로만 썼다(본문엔 "기사 요약 기준"이라고만 표기).
 - matplotlib: pip install 필요, 폰트 'WenQuanYi Zen Hei'. 유니코드 마이너스(−)는 이 폰트에 없음 → ASCII '-' 를 쓰고, 로그축은 xticklabels 를 직접 지정.
+- 함정: front matter date 가 push 시각보다 미래면 Hugo 가 글을 빼고 빌드한다(404). date 는 반드시 지금보다 앞 시각으로.
