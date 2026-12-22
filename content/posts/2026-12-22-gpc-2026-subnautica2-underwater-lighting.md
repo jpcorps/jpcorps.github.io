@@ -36,6 +36,9 @@ image: "/images/tech-art/gpc2026-subnautica2-lighting/two_paths.png"
 
 이 두 장 사이에서 무슨 일이 있었는지가 오늘 이야기입니다.
 
+{{< youtube B7DrWWKunHs >}}
+*원본 발표 영상. (출처: [GPC 2026 발표 영상](https://www.youtube.com/watch?v=B7DrWWKunHs), Graphics Programming Conference)*
+
 ## 조건부터: 언리얼, 4인 협동, 그리고 두 명
 
 서브노티카 2 는 언리얼 엔진으로 만들고, 네 명까지 함께 하는 협동 게임입니다.

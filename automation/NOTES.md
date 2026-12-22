@@ -327,3 +327,4 @@
 - 2026-12-22 GPC 2026 007 퍼스트 라이트 프레임 분석 글(2026-12-22-gpc-2026-007-first-light-frame-breakdown.md, 그림 7장 `static/images/tech-art/gpc2026-007-frame/make_figures.py`).
   - GPC 슬라이드 PDF 는 curl 403 이지만 **WebFetch 로 PDF URL 을 직접 읽으면 내용이 나온다**(쪽별 요약, 세부 숫자는 질문을 좁혀 다시 물으면 줌). PPTX 는 이 방법 안 해 봄.
   - 원문 그림: gamemakers 기사에 007 그림이 없고 슬라이드 그림은 걸 주소가 없어 원문 그림은 넣지 않았다.
+  - 12-22 JP: 원문 그림 걸 주소가 없으면 유튜브 영상을 넣으라 해서 007·서브노티카 2 글에 {{< youtube >}} 임베드 추가. WRITING_GUIDE 에도 적음.

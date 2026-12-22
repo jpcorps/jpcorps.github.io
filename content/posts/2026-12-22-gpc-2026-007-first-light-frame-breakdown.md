@@ -27,6 +27,9 @@ image: "/images/tech-art/gpc2026-007-frame/pass_order.png"
 이번 GPC 2026 에서는 **만든 사람이 직접** 뜯어 보였습니다.
 히트맨 시리즈로 유명한 IO 인터랙티브의 렌더 엔지니어 미르체아 카타나(Mircea Catana)가, 2026년 5월에 나온 007 퍼스트 라이트의 한 프레임을 자체 엔진 글레이셔(Glacier) 안에서 처음부터 끝까지 따라갔습니다.
 
+{{< youtube lWB1oqMiWME >}}
+*원본 발표 영상. 이 글의 그림은 슬라이드를 보고 제가 다시 그린 것이니, 실제 화면은 영상에서 확인해 보세요. (출처: [GPC 2026 발표 영상](https://www.youtube.com/watch?v=lWB1oqMiWME), Graphics Programming Conference)*
+
 지난번 [노 맨즈 스카이 물](/posts/2026-12-22-gpc-2026-nms-water-on-a-sphere/)과 [서브노티카 2 물속 조명](/posts/2026-12-22-gpc-2026-subnautica2-underwater-lighting/)에 이어, 이번엔 슬라이드를 처음부터 끝까지 따라 읽어 봤습니다.
 캡처는 RTX 5080 이 달린 PC 에서, 4K 출력으로 했다고 합니다.
 
