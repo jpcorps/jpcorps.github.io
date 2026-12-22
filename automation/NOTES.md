@@ -319,3 +319,8 @@
 - 서브노티카 2 발표는 PPTX 220MB 라 못 읽고 기사 요약 기준으로만 썼다(본문엔 "기사 요약 기준"이라고만 표기).
 - matplotlib: pip install 필요, 폰트 'WenQuanYi Zen Hei'. 유니코드 마이너스(−)는 이 폰트에 없음 → ASCII '-' 를 쓰고, 로그축은 xticklabels 를 직접 지정.
 - 함정: front matter date 가 push 시각보다 미래면 Hugo 가 글을 빼고 빌드한다(404). date 는 반드시 지금보다 앞 시각으로.
+- 2026-12-22 GPC 2026 서브노티카 2 물속 조명 글(2026-12-22-gpc-2026-subnautica2-underwater-lighting.md, 그림 6장 `static/images/tech-art/gpc2026-subnautica2-lighting/make_figures.py` + gamemakers 기사 그림 2장).
+  - 슬라이드 PPTX(220MB)는 curl 403 이라 못 읽고 발표 영상 자막으로 썼다. 클라우드 브라우저의 YouTube 는 "봇이 아닌지 확인" 로그인 요구로 막힘 → JP Chrome 으로 읽음.
+  - JP Chrome 에서 자막 읽기: 설명란 펼치기 → 아래쪽 "스크립트 표시" 버튼까지 scroll_to 후 클릭 → ytd-transcript-segment-renderer(또는 transcript-segment-view-model) 텍스트 모으기. caption baseUrl fetch 는 빈 응답, get_transcript 는 400. javascript_tool 은 문자열 하나를 1000자에서 자르니 990자 조각 배열로 돌려받을 것.
+  - gamemakers.jp, i.ytimg.com, jpcorps.com 은 curl 프록시 403. gamemakers 이미지 주소는 WebFetch 로 얻음.
+  - 사이트 내부 링크는 /posts/<파일명>/ 꼴(/p/ 아님).
