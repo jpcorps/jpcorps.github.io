@@ -311,3 +311,9 @@
 - 원문 OpenAI 블로그(2026-12-21). 수치 확인: 4시간은 '나무 투구'(아티스트면 며칠), '꼬박 한 주'는 그 정도 디테일 에셋 일반, 오리는 큰 조각 16 + 작은 조각 37, 이후 약 600개. "1주일 일을 4시간에"로 합쳐 말하면 틀림.
 - cdn.openai.com, images.ctfassets.net 은 이 클라우드 세션에서 프록시 403. 원문 그림 주소(스카이, 다락방)는 WebFetch 본문에서 읽은 그대로 썼고 직접 열어 확인은 못 함. 대표 이미지는 직접 만든 그림.
 - 그림 10장 직접(`static/images/tech-art/gpt-ada-game-dev/make_figures.py`, `make_figures2.py`, numpy+matplotlib, 한글 글꼴 WenQuanYi, 몇 초).
+
+## 2026-12-22 GPC 2026 노 맨즈 스카이 물 글 (JP 요청, 초안)
+- 글: content/posts/2026-12-22-gpc-2026-nms-water-on-a-sphere.md, 그림 14장 static/images/tech-art/gpc2026-nms-water/make_figures.py (+ 게임메이커즈 기사 이미지 2장 핫링크).
+- GPC 슬라이드 PDF(static.graphicsprogrammingconference.com)와 gamemakers.jp 는 클라우드 curl 이 프록시 403. WebFetch 도 PDF 가 너무 커서 실패. 해결: 아카이브 페이지의 Google Drive 링크를 클라우드 브라우저로 열고(창 1920x992, 50% 확대), 문서 클릭 후 PageDown 을 여러 번 누르고 browser_snapshot(ref=문서, offset) 으로 렌더된 쪽 글자를 읽으면 된다. 그림만 있는 쪽은 글자가 없다.
+- 서브노티카 2 발표는 PPTX 220MB 라 못 읽고 기사 요약 기준으로만 썼다(본문엔 "기사 요약 기준"이라고만 표기).
+- matplotlib: pip install 필요, 폰트 'WenQuanYi Zen Hei'. 유니코드 마이너스(−)는 이 폰트에 없음 → ASCII '-' 를 쓰고, 로그축은 xticklabels 를 직접 지정.
