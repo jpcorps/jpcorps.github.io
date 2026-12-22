@@ -60,3 +60,4 @@
 - 2026-12-22 | (JP 요청 글) https://x.com/GameMakersJP/status/2135135724311806043 , https://gamemakers.jp/article/2026_12_21_154763/ , GPC 2026 NMS 물 발표 | 2026-12-22-gpc-2026-nms-water-on-a-sphere.md
 - 2026-12-22 | (JP 요청 글) https://www.youtube.com/watch?v=B7DrWWKunHs , GPC 2026 서브노티카 2 물속 조명 발표 | 2026-12-22-gpc-2026-subnautica2-underwater-lighting.md
 - 2026-12-22 | (JP 요청 글) GPC 2026 007 First Light Frame Breakdown (https://graphicsprogrammingconference.com/archive/2026/ , https://www.youtube.com/watch?v=lWB1oqMiWME) | 2026-12-22-gpc-2026-007-first-light-frame-breakdown.md
+- 2026-12-22 | https://graphicsprogrammingconference.com/archive/2026/ (Essence, Keeper, Oliver Franzke) | 2026-12-22-gpc-2026-keeper-essence-sdf-morphing.md
