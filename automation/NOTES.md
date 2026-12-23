@@ -335,3 +335,10 @@
   - 12-22 JP: 원문 그림 걸 주소가 없으면 유튜브 영상을 넣으라 해서 007·서브노티카 2 글에 {{< youtube >}} 임베드 추가. WRITING_GUIDE 에도 적음.
 - 2026-12-22 밤: GPC 2026 킵퍼 Essence(SDF 모프) 글 `2026-12-22-gpc-2026-keeper-essence-sdf-morphing.md`. 슬라이드 PDF 는 WebFetch 로 읽어도 글자가 적어(그림 위주) 내용이 얇았고, 자료는 JP Chrome 으로 유튜브 스크립트 패널을 JS 로 열어 읽음(한국어 UI 라 버튼 글자가 '스크립트', '더보기'; javascript_tool 은 문자열 1000자에서 잘리니 950자 조각 배열로 돌려받기). gamemakers 기사엔 킵퍼가 없어 원문 그림은 유튜브 임베드만. 그림 7장 `static/images/tech-art/gpc2026-keeper-essence/make_figures.py`.
 - 2026-12-23 새벽: GPC 2026 어쌔신 크리드 블랙 플래그 RTGI 글 `2026-12-22-gpc-2026-ac-black-flag-rtgi.md`. 자료는 WebFetch PDF 요약 + JP Chrome 유튜브 스크립트(킵퍼와 같은 방법). 그림 7장 `static/images/tech-art/gpc2026-acbf-rtgi/make_figures.py`. 슬라이드 숫자(ms)는 그대로 옮기고 그림만 새로 그림.
+
+### 2026-12-23 북마크 테스트 #71 (@Grummz "동영상 하드웨어로 천 시뮬 가속")
+- 글: `content/posts/2026-12-23-cloth-video-compression-test.md`, 그림·코드 `static/images/tech-art/bookmark-test-cloth-video/` (`cloth_video_test.py` 약 40초, `figs.py` 4초, numpy+matplotlib+ffmpeg).
+- @Grummz 는 Doug McNabb(@mcnabbd) 12/9 글을 인용하며 '가속'이라고 잘못 옮김. 원작자 본인이 답글로 "결과 저장 방법이 맞다"고 함. 데모: firstfinal.studio (클라우드 curl 은 프록시 403, JP 크롬으로 열어 확인).
+- 데모 실제 파일: dress_geom_12b_hilo.mp4 288x216 H.264 High 8비트(96x72 격자, x|y|z 3열 x 거친값/cos/sin 3행, phase_k 6), dress_gi.mp4 96x72. scene_meta.json 에 코덱 비교표 있음.
+- 내 수건(64x64, 90프레임) 결과: 4:2:0 RGB 20.6mm, 4:4:4 4.9mm, 흑백 타일 8비트 5.4mm, 10비트 HEVC 3.0mm, 위상 8비트 0.57mm(311KB).
+- 원작 스레드의 '98.5% 0, 205배' 숫자는 'Neon'(AI 도우미로 보임) 답변이라 확인 안 함. 크롬은 브라우저 2개 연결, Browser 1 사용. JP 규칙대로 fps 는 재지 않음.

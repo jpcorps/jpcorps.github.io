@@ -1,0 +1,54 @@
+{
+ "A_rgb420_8bit": {
+  "kb": 17.9,
+  "rmse_mm": 20.57,
+  "p99_mm": 40.24,
+  "max_mm": 75.1,
+  "dec_ms_per_frame": 0.901,
+  "ratio_vs_float32": 241.3
+ },
+ "B_rgb444_8bit": {
+  "kb": 29.2,
+  "rmse_mm": 4.94,
+  "p99_mm": 11.35,
+  "max_mm": 22.49,
+  "dec_ms_per_frame": 0.814,
+  "ratio_vs_float32": 147.9
+ },
+ "C_gray_tiles_8bit": {
+  "kb": 37.8,
+  "rmse_mm": 5.41,
+  "p99_mm": 12.46,
+  "max_mm": 27.45,
+  "dec_ms_per_frame": 0.818,
+  "ratio_vs_float32": 114.3
+ },
+ "D_gray_tiles_10bit_hevc": {
+  "kb": 24.1,
+  "rmse_mm": 2.96,
+  "p99_mm": 7.78,
+  "max_mm": 21.98,
+  "dec_ms_per_frame": 0.926,
+  "ratio_vs_float32": 179.3
+ },
+ "E_phase_8bit": {
+  "kb": 311.1,
+  "rmse_mm": 0.57,
+  "p99_mm": 1.43,
+  "max_mm": 5.07,
+  "dec_ms_per_frame": 1.209,
+  "ratio_vs_float32": 13.9
+ },
+ "_meta": {
+  "grid": 64,
+  "frames": 90,
+  "raw_float32_kb": 4320.0,
+  "sim_s": 39.21,
+  "sim_ms_per_frame": 435.7,
+  "bspan_m": [
+   1.301,
+   0.771,
+   1.31
+  ]
+ }
+}
