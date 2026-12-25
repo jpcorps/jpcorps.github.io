@@ -1,0 +1,118 @@
+diff --git a/infer.py b/infer.py
+index d526241..767e09e 100644
+--- a/infer.py
++++ b/infer.py
+@@ -136,8 +136,8 @@ class RolloutRecorder:
+         self.inv_perm = inv_perm
+         self.skin = skin
+         save_shape = (len(skin[0]), 3) if skin is not None else cloth_shape
+-        self.positions = torch.empty((max_frames, *save_shape), dtype=torch.float32, pin_memory=True)
+-        self.bodies = torch.empty((max_frames, *body_shape), dtype=torch.float32, pin_memory=True)
++        self.positions = torch.empty((max_frames, *save_shape), dtype=torch.float32, pin_memory=torch.cuda.is_available())
++        self.bodies = torch.empty((max_frames, *body_shape), dtype=torch.float32, pin_memory=torch.cuda.is_available())
+         self.saved_steps: list[int] = []
+ 
+     def record(self, frame: int, cloth: torch.Tensor, body: torch.Tensor):
+@@ -154,7 +154,7 @@ class RolloutRecorder:
+         self.saved_steps.append(frame)
+ 
+     def save(self, out: Path, *, faces, body_faces, components, face_components=None, dt, save_stride, result):
+-        torch.cuda.synchronize()
++        torch.cuda.synchronize() if torch.cuda.is_available() else None
+         count = len(self.saved_steps)
+         payload = {
+             "positions": self.positions[:count].numpy(),
+diff --git a/nedo/collision/hash.py b/nedo/collision/hash.py
+index f766418..f4a5630 100644
+--- a/nedo/collision/hash.py
++++ b/nedo/collision/hash.py
+@@ -76,6 +76,15 @@ def _query_bipartite_kind(positions, dst_prim, rows, radius, epsilon, *, is_vt,
+ 
+ def query_bipartite(positions, src_count, src_edges, dst_faces, dst_edges, radius, epsilon):
+     """Query cloth vertices/edges against a separate primitive set (e.g. large static colliders)."""
++    if positions.device.type == "cpu":  # CPU port
++        from . import cpu_query
++        import numpy as np
++        vv, vf = cpu_query.query_vt(positions, dst_faces, radius) if len(dst_faces) else (np.empty(0, np.int64), np.empty(0, np.int64))
++        m = vv < src_count
++        vv, vf = vv[m], vf[m]
++        ea, eb = cpu_query.query_ee(positions, dst_edges, radius, epsilon, None, src_edges) if len(dst_edges) else (np.empty(0, np.int64), np.empty(0, np.int64))
++        t = lambda a: torch.from_numpy(np.asarray(a, dtype=np.int32))
++        return t(vv), t(vf), t(ea), t(eb)
+     vt_v, vt_f = _query_bipartite_kind(positions, dst_faces, src_count, radius, epsilon, is_vt=True)
+     ee_a, ee_b = _query_bipartite_kind(
+         positions, dst_edges, len(src_edges), radius, epsilon, is_vt=False, src_edges=src_edges,
+@@ -231,6 +240,14 @@ class GridQuery:
+         if not n:
+             slot.counts.zero_()
+             return
++        if self.positions.device.type == "cpu":  # CPU port
++            from . import cpu_query
++            if slot.is_vt:
++                src, dst = cpu_query.query_vt(self.positions, prim, self.radius, slot.filters)
++            else:
++                src, dst = cpu_query.query_ee(self.positions, prim, self.radius, self.epsilon, slot.filters)
++            cpu_query.fill_slot(slot, src, dst, len(slot.counts))
++            return
+         keys, cell, offsets, order = _build_grid(self.positions, prim, self.radius, pair_margin=not slot.is_vt)
+         vertices = prim.new_empty((prim.shape[1], n))
+         coordinates = self.positions.new_empty((prim.shape[1] * 3, n))
+@@ -272,6 +289,9 @@ class GridQuery:
+         return self.summary
+ 
+     def _pack_slot(self, slot: _QuerySlot, size: int):
++        if slot.counts.device.type == "cpu":  # CPU port
++            from . import cpu_query
++            return cpu_query.pack_slot(slot, size, not slot.is_vt)
+         storage = slot.counts.new_empty((2, triton.next_power_of_2(max(size, 1))), dtype=torch.int32)
+         sources, targets = storage[:, :size].unbind()
+         if size:
+diff --git a/nedo/config.py b/nedo/config.py
+index af5e0a2..c610998 100644
+--- a/nedo/config.py
++++ b/nedo/config.py
+@@ -55,7 +55,7 @@ class PhysicsConfig:
+ @dataclass(frozen=True)
+ class SolverConfig:
+     iterations: int = 30
+-    cuda_graph: bool = True
++    cuda_graph: bool = False
+     reuse_contacts: bool = False
+     dat: bool = False
+     query_radius: float = 0.02
+@@ -103,7 +103,7 @@ def load_config(path: str | Path) -> Config:
+ 
+ def resolve_device() -> torch.device:
+     if not torch.cuda.is_available():
+-        raise RuntimeError("NeDO requires a CUDA GPU")
++        return torch.device("cpu")  # CPU port (jpcorps test)
+     return torch.device("cuda", torch.cuda.current_device())
+ 
+ 
+diff --git a/nedo/nn/fused.py b/nedo/nn/fused.py
+index c62027c..c709969 100644
+--- a/nedo/nn/fused.py
++++ b/nedo/nn/fused.py
+@@ -446,7 +446,7 @@ class FusedOptimizer:
+ 
+     @staticmethod
+     def supports(network) -> bool:
+-        return network.width == WIDTH and network.depth == 1
++        return network.width == WIDTH and network.depth == 1 and next(network.parameters()).is_cuda
+ 
+     def __init__(self, network, graph, vertices):
+         device = graph.row_ptr.device
+diff --git a/nedo/warp_utils.py b/nedo/warp_utils.py
+index 1b12520..108130b 100644
+--- a/nedo/warp_utils.py
++++ b/nedo/warp_utils.py
+@@ -68,6 +68,9 @@ class KernelLauncher:
+ 
+     def launch(self, kernel, count, inputs, *, device=None):
+         dev = _arg_device(inputs[0]) if device is None else device
++        if not wp.get_device(dev).is_cuda:  # CPU port
++            wp.launch(kernel, count, inputs=[_to_warp_arg(v) for v in inputs], device=dev)
++            return
+         stream = wp.get_stream(dev)
+         key = (kernel, stream)
+         cached = self.commands.get(key)

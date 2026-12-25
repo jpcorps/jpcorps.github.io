@@ -62,3 +62,4 @@
 - 2026-12-22 | (JP 요청 글) GPC 2026 007 First Light Frame Breakdown (https://graphicsprogrammingconference.com/archive/2026/ , https://www.youtube.com/watch?v=lWB1oqMiWME) | 2026-12-22-gpc-2026-007-first-light-frame-breakdown.md
 - 2026-12-22 | https://graphicsprogrammingconference.com/archive/2026/ (Essence, Keeper, Oliver Franzke) | 2026-12-22-gpc-2026-keeper-essence-sdf-morphing.md
 - 2026-12-22 | https://graphicsprogrammingconference.com/archive/2026/ (From Sakai to Havana, AC Black Flag Resynced RTGI, Eric Charpenay, https://www.youtube.com/watch?v=5OwRHTo8ho8) | 2026-12-22-gpc-2026-ac-black-flag-rtgi.md
+- 2026-12-25 | (X 북마크 직접 검증) https://x.com/AnkaHeChen/status/2129458926328639587 , https://zhoujingyu.com/nedo/ , https://github.com/zhojyu/nedo | 2026-12-25-nedo-neural-cloth-test.md

@@ -344,3 +344,11 @@
 - 데모 실제 파일: dress_geom_12b_hilo.mp4 288x216 H.264 High 8비트(96x72 격자, x|y|z 3열 x 거친값/cos/sin 3행, phase_k 6), dress_gi.mp4 96x72. scene_meta.json 에 코덱 비교표 있음.
 - 내 수건(64x64, 90프레임) 결과: 4:2:0 RGB 20.6mm, 4:4:4 4.9mm, 흑백 타일 8비트 5.4mm, 10비트 HEVC 3.0mm, 위상 8비트 0.57mm(311KB).
 - 원작 스레드의 '98.5% 0, 205배' 숫자는 'Neon'(AI 도우미로 보임) 답변이라 확인 안 함. 크롬은 브라우저 2개 연결, Browser 1 사용. JP 규칙대로 fps 는 재지 않음.
+
+### 2026-12-25 북마크 테스트 #38 NeDO 뉴럴 천 시뮬 (JP: "클라우드에서 돌려")
+- 글: `content/posts/2026-12-25-nedo-neural-cloth-test.md`, 그림·패치 `static/images/tech-art/bookmark-test-nedo/` (orig_tweet.jpg 는 클라우드 브라우저로 X 글 캡처를 이어 붙임, 좋아요 줄은 뺌).
+- NVIDIA GPU 가 없는 클라우드에서 CPU 로 돌림. torch 는 PyPI(download.pytorch.org 는 프록시 403), warp-lang CPU 실행 가능. 막히는 곳: Triton 충돌 쿼리 → `nedo/collision/cpu_query.py` 를 새로 짬(cKDTree). 패치는 `nedo_cpu_port.patch`.
+- **함정**: 모서리-모서리 거리 함수를 옮길 때 `denom > edge_eps(1e-5)` 로 평행 판정하면 EE 쌍 27% 가 빠져 겹 사이가 뚫린다. 원래 hash_kernels.segment_distance 와 똑같이(denom > 0) 해야 함. 고친 뒤 뚫림 0.
+- 사람 옷 예제 장면은 Dropbox(프록시 403)라 못 받음. zhoujingyu.com 은 curl 403 이지만 WebFetch 와 클라우드 브라우저로는 열림(이미지 주소는 WebFetch 로 얻어 핫링크).
+- pyvista 오프스크린 렌더: `apt-get install libosmesa6 libegl1` 필요. 렌더/검사 스크립트는 세션 작업 폴더에만 있었음(intersect_check.py 만 static 에 올림).
+- CPU 속도: 3겹 3,750삼각형 150스텝 약 1분, 5겹 2.5만 삼각형은 접촉이 늘면 스텝당 10초 이상. 6초짜리 원래 구 장면은 몇 시간 걸려 시간을 줄인 장면으로 돌림. 속도 비교는 하지 않음.
