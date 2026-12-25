@@ -352,3 +352,9 @@
 - 사람 옷 예제 장면은 Dropbox(프록시 403)라 못 받음. zhoujingyu.com 은 curl 403 이지만 WebFetch 와 클라우드 브라우저로는 열림(이미지 주소는 WebFetch 로 얻어 핫링크).
 - pyvista 오프스크린 렌더: `apt-get install libosmesa6 libegl1` 필요. 렌더/검사 스크립트는 세션 작업 폴더에만 있었음(intersect_check.py 만 static 에 올림).
 - CPU 속도: 3겹 3,750삼각형 150스텝 약 1분, 5겹 2.5만 삼각형은 접촉이 늘면 스텝당 10초 이상. 6초짜리 원래 구 장면은 몇 시간 걸려 시간을 줄인 장면으로 돌림. 속도 비교는 하지 않음.
+
+### 2026-12-26 데일리 글 (Digital Dragons 2026 '1시간 GPU 최적화 강좌', requests.md 마지막 요청 글)
+- 채널 스레드가 씀. 유튜브는 JP PC 크롬으로 열어 바로 음소거·정지 후, JS 로 설명란 펼치기 → '스크립트' 버튼 클릭 → transcript-segment 378개를 window 변수에 모아 950자 조각 배열로 받음(약 4만 자, 네 번 호출). 다 읽고 탭 닫음.
+- 연사 회사 이름은 자막으로 확실치 않아 본문에 안 씀("이식·외주 스튜디오"로만).
+- 그림 7장 전부 직접(`static/images/tech-art/gpu-optimization-course/make_figures.py`, numpy+matplotlib, 약 18초). 장난감 파이프라인(가 30/100%, 나 블렌딩 100%, 다 작은 드로우 200개+전환 39%), 2x2 쿼드 효율(변 64px 94%, 8px 65%, 4px 49%, 8배 길쭉 16px 48%), 타일 분배(작은 삼각형 60장 한자리 → 한 클러스터 96%), 대역폭 덧그리기(PC 506, 퀘스트 3 급 18).
+- requests.md 요청 글감은 이제 없음.
