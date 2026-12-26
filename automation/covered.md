@@ -65,3 +65,4 @@
 - 2026-12-25 | (X 북마크 직접 검증) https://x.com/AnkaHeChen/status/2129458926328639587 , https://zhoujingyu.com/nedo/ , https://github.com/zhojyu/nedo | 2026-12-25-nedo-neural-cloth-test.md
 - 2026-12-26 | (요청 글, Digital Dragons 2026 1시간 GPU 최적화 강좌) https://www.youtube.com/watch?v=WJU_wdsyr2w | 2026-12-26-gpu-optimization-course-digital-dragons.md
 - 2026-12-26 | (X 북마크 직접 검증) https://x.com/anxuanng/status/2129984285209759932 , https://github.com/NVIDIA-RTX/RTXNTC | 2026-12-26-nvidia-ntc-neural-texture-test.md
+- 2026-12-26 | (X 북마크 직접 검증) https://x.com/VFX_Therapy/status/2115198710091223140 , https://80.lv/articles/artist-recreated-baldur-s-gate-3-occlusion-cutout-effect | 2026-12-26-bg3-occlusion-cutout-ue5-test.md

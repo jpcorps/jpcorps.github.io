@@ -367,3 +367,10 @@
 - 결과(2K 환산): BC7+BC5+BC7 12MB 40.4dB / NTC 5비트 2.5MB 32.4dB / 1비트 0.51MB 28.7dB / 1/4 해상도 BC 0.75MB 26.2dB.
 - 트윗의 "16배 텍셀·VRAM 30% 절감"은 5비트×16=80비트(BC 24비트의 3.3배)라 모순, 약 1비트 지점에서만 성립.
 - pbs.twimg.com 은 프록시에 막힘 → 트윗 이미지는 JP 크롬 스크린샷으로 받음.
+
+### 2026-12-26 X 북마크 #50 BG3식 오클루전 컷아웃 직접 검증 (2026-12-26-bg3-occlusion-cutout-ue5-test.md)
+- JP "1번은 1번컴에서 해" → 1번컴(jpcorp, RTX 3080, UE 5.2.1)의 Claude Code 원격 세션에 send_message 로 맡김. JP 메시지가 10분 넘으면 interpreted_user_request 가 거절되니 ask_to_message_session 카드로 JP 허락을 받음.
+- 1번컴 세션이 결과(PNG 22장, 스크립트, perf CSV, 메모.txt)를 작업 브랜치에 push → 클라우드에서 figs.py 로 비교 그림·설명 그림 생성(Noto Sans CJK, `apt-get install fonts-noto-cjk`, pip matplotlib). 원본 PNG·CSV(약 38MB)는 main 에 안 올리고 작업 브랜치에만 둠.
+- 결과: 불투명 6.57ms / 하드 6.87 / 디더 6.93ms(+0.3~0.4ms). 그냥 마스크하면 그림자 패스도 뚫려 벽 그림자 깨짐 → Shadow Pass Switch 로 그림자는 1 고정. 비스듬한 카메라에서 옆 벽 위 모서리가 같이 잘림. 디더는 TSR 게임 화면에서만 매끄러움.
+- 원작(@artofsully)은 구 레이캐스트+구 마스크, 이번엔 화면 원+깊이 비교로 다르게 함(글에 밝힘). 고정 카메라만, 매 프레임 갱신 블루프린트 없음.
+- 트윗 이미지는 1번 PC 크롬 스크린샷을 잘라 씀(pbs.twimg.com 프록시 막힘).
