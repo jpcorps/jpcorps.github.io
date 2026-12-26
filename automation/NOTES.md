@@ -374,3 +374,11 @@
 - 결과: 불투명 6.57ms / 하드 6.87 / 디더 6.93ms(+0.3~0.4ms). 그냥 마스크하면 그림자 패스도 뚫려 벽 그림자 깨짐 → Shadow Pass Switch 로 그림자는 1 고정. 비스듬한 카메라에서 옆 벽 위 모서리가 같이 잘림. 디더는 TSR 게임 화면에서만 매끄러움.
 - 원작(@artofsully)은 구 레이캐스트+구 마스크, 이번엔 화면 원+깊이 비교로 다르게 함(글에 밝힘). 고정 카메라만, 매 프레임 갱신 블루프린트 없음.
 - 트윗 이미지는 1번 PC 크롬 스크린샷을 잘라 씀(pbs.twimg.com 프록시 막힘).
+
+### 2026-12-26 X 북마크 #49 Hy3D PolyGen 3.0 직접 검증 (2026-12-26-hy3d-polygen3-test.md)
+- 비공개 모델이라 Hunyuan 3D Studio 웹(3d.hunyuan.tencent.com/studio/creation/poly = 低模拓扑, /studio/creation/model/low = 图生低模)을 JP 크롬(Browser 2cb7, JP 계정 로그인)으로 씀. 무료 하루 5번. 업로드 한도 3.8MB(크롬 file_upload 한도).
+- 면 수 칸은 모델을 바꾸면 20000 으로 돌아감 → 4000 다시 입력하고 Tab. 자적응면수(自适应面数) 스위치는 꺼야 숫자가 먹음. 생성 버튼 '立即生成', 진행 중 '生成中'.
+- 결과는 COS(tts-1258344706.cos.ap-guangzhou.myqcloud.com/3DGameStudio/...)에 .fbx/.png/.txt 로 나옴. .txt 는 JSON {verts, faces(다각형 인덱스)}. 클라우드 curl 은 프록시 403, JS 로 큰 데이터를 밖으로 빼는 것도 막힘 → 페이지 안에서 JS 로 분석하고 작은 JSON 요약만 받음. 업로드한 GLB 도 같은 COS 에 올라가니 페이지 안에서 파싱해 정답으로 씀.
+- 페이지 주소를 바꾸면(navigate) window 에 둔 분석 함수가 날아감. 다시 정의해야 함.
+- 결과(4000 쿼드): 상자 V3.0 22초 쿼드 87.7% 평균오차 0.9mm/2m, flash 13초 94.5% 0.4mm, 아르마딜로 19초 74.5%(4가 점 47%) 키의 0.2%, 사진→로우폴리 24초 90.1% 비율 맞음·관통 구멍은 34cm 홈·뒷면 홈 사라짐. 비교 QEM(pymeshlab, libopengl0 apt 필요): 상자 0.5mm, 아르마딜로 0.1%.
+- 그림 `static/images/tech-art/bookmark-test-polygen3/make_figures.py` (src/ 의 캡처·렌더로 7장).
