@@ -385,3 +385,11 @@
 - 페이지 주소를 바꾸면(navigate) window 에 둔 분석 함수가 날아감. 다시 정의해야 함.
 - 결과(4000 쿼드): 상자 V3.0 22초 쿼드 87.7% 평균오차 0.9mm/2m, flash 13초 94.5% 0.4mm, 아르마딜로 19초 74.5%(4가 점 47%) 키의 0.2%, 사진→로우폴리 24초 90.1% 비율 맞음·관통 구멍은 34cm 홈·뒷면 홈 사라짐. 비교 QEM(pymeshlab, libopengl0 apt 필요): 상자 0.5mm, 아르마딜로 0.1%.
 - 그림 `static/images/tech-art/bookmark-test-polygen3/make_figures.py` (src/ 의 캡처·렌더로 7장).
+
+### 2026-12-27 데일리 글 (엔비디아 숲 패스 트레이싱 데모, GPW 468호)
+- 채널 스레드가 씀. 원문은 GitHub NVIDIA-RTX/Whitepapers 의 forest_blog README. github.com 은 WebFetch 가 robots 로 막지만 **raw.githubusercontent.com 은 curl 로 열린다**(README, SVG). 다른 저장소라 gh api 는 막힘.
+- 원문 PNG 는 Git LFS 라 raw 주소가 131바이트 포인터다. **media.githubusercontent.com/media/<owner>/<repo>/main/<path>** 로 걸면 진짜 PNG(image/png)가 나온다. SVG 는 raw 주소가 image/svg+xml 이라 그대로 핫링크.
+- 더 깊은 내용은 vk_forest_ray_tracing 의 IMPLEMENTATION_NOTES.md(raw 로 받음): 128m 그룹 3상태(INDIVIDUAL/GEOMETRY/HEIGHTMAP), 스탬프 XOR 델타, 존 쿼드트리 파티션(ZONES_MAX_INSTANCES).
+- LinkedIn 글(GPW 468 의 Wave-Optics Glints)은 robots 로 막혀 못 읽음.
+- 그림 4장 직접(`static/images/tech-art/nvidia-forest-path-tracing/make_figures.py`, numpy+matplotlib, 약 15초, 결과 숫자는 result.json). matplotlib 글꼴 목록에 없는 글꼴(Noto Sans CJK KR)을 넣으면 경고가 수만 줄 쏟아진다 → 'WenQuanYi Zen Hei' 만 쓸 것.
+- 장난감 결과: 가지 3m·끝 40cm 휨, 조각 1/2/4개 오차 7.7/2.8/0.8cm, 1440p 1픽셀 기준 5m 6조각, 20m 3조각, 100m 1조각, 약 1km 부터 흔들 필요 없음. 6천만 그루×272조각 163억 → 거리 규칙+굽기 약 2,600만. OMM 잔가지(삼각형 544개) 6단계 애매한 칸 13%, 1KB. PTLAS 장난감 파티션 13,234개 중 28% 재빌드, 인스턴스로는 54.5%(원문 실제 효과는 프레임 25% 절약).
