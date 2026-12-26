@@ -361,3 +361,9 @@
 - 연사 회사 이름은 자막으로 확실치 않아 본문에 안 씀("이식·외주 스튜디오"로만).
 - 그림 7장 전부 직접(`static/images/tech-art/gpu-optimization-course/make_figures.py`, numpy+matplotlib, 약 18초). 장난감 파이프라인(가 30/100%, 나 블렌딩 100%, 다 작은 드로우 200개+전환 39%), 2x2 쿼드 효율(변 64px 94%, 8px 65%, 4px 49%, 8배 길쭉 16px 48%), 타일 분배(작은 삼각형 60장 한자리 → 한 클러스터 96%), 대역폭 덧그리기(PC 506, 퀘스트 3 급 18).
 - requests.md 요청 글감은 이제 없음.
+
+### 2026-12-26 X 북마크 #92 NVIDIA NTC 직접 검증 (2026-12-26-nvidia-ntc-neural-texture-test.md)
+- 연결된 PC 가 GPD(Radeon 890M)라 NTC 압축기(NVIDIA 튜링+ CUDA 필요)를 못 돌림 → JP "클라우드로 해" → TSNC 때처럼 논문 구조를 JAX CPU 로 다시 만듦(`static/images/tech-art/bookmark-test-nvidia-ntc/ntc_mini.py`, 1024 크기 8,000번 학습 약 15분, 설정 3개 병렬).
+- 결과(2K 환산): BC7+BC5+BC7 12MB 40.4dB / NTC 5비트 2.5MB 32.4dB / 1비트 0.51MB 28.7dB / 1/4 해상도 BC 0.75MB 26.2dB.
+- 트윗의 "16배 텍셀·VRAM 30% 절감"은 5비트×16=80비트(BC 24비트의 3.3배)라 모순, 약 1비트 지점에서만 성립.
+- pbs.twimg.com 은 프록시에 막힘 → 트윗 이미지는 JP 크롬 스크린샷으로 받음.
