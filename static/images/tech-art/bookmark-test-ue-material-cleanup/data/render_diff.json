@@ -1,0 +1,34 @@
+{
+ "left control_A1_A2": {
+  "mean": 0.44,
+  "max": 4.0
+ },
+ "left control_swap1_swap2": {
+  "mean": 0.44,
+  "max": 4.0
+ },
+ "left swapped_A2_swap1": {
+  "mean": 0.441,
+  "max": 4.0
+ },
+ "left swapped_A1_swap2": {
+  "mean": 0.44,
+  "max": 4.0
+ },
+ "right control_A1_A2": {
+  "mean": 0.445,
+  "max": 4.0
+ },
+ "right control_swap1_swap2": {
+  "mean": 0.444,
+  "max": 4.0
+ },
+ "right swapped_A2_swap1": {
+  "mean": 0.444,
+  "max": 5.0
+ },
+ "right swapped_A1_swap2": {
+  "mean": 0.444,
+  "max": 4.0
+ }
+}

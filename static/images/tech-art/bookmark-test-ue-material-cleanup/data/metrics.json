@@ -1,0 +1,98 @@
+{
+ "edges_compared": 241,
+ "edge_diff": {
+  "missing": 0,
+  "added": 0,
+  "changed": 0
+ },
+ "selftest_broken_edge_detected": true,
+ "live_nodes_with_changed_properties": 0,
+ "parameters": [
+  53,
+  53,
+  "lost:[]"
+ ],
+ "long_wires_in_clean": {
+  "inside_band": 2,
+  "cross_band": 31,
+  "into_output": 7
+ },
+ "cross_band_edges": 31,
+ "named_reroute_declarations_the_guide_would_need": 17,
+ "messy": {
+  "nodes": 260,
+  "orphans": 58,
+  "distinct_positions": 236,
+  "expression_wires": 271,
+  "root_wires": 7,
+  "wires_over_1200": 54,
+  "of_which_root": 7,
+  "longest": 7490,
+  "mean_wire": 1107,
+  "backward": 102,
+  "overlap_nodes": 214,
+  "overlap_pairs": 307,
+  "comments": 0,
+  "extent": [
+   9779,
+   7742
+  ]
+ },
+ "builtin_layout": {
+  "nodes": 260,
+  "orphans": 58,
+  "distinct_positions": 260,
+  "expression_wires": 271,
+  "root_wires": 7,
+  "wires_over_1200": 41,
+  "of_which_root": 0,
+  "longest": 8272,
+  "mean_wire": 741,
+  "backward": 10,
+  "overlap_nodes": 68,
+  "overlap_pairs": 63,
+  "comments": 0,
+  "extent": [
+   9245,
+   7742
+  ]
+ },
+ "orphans_removed": {
+  "nodes": 202,
+  "orphans": 0,
+  "distinct_positions": 202,
+  "expression_wires": 234,
+  "root_wires": 7,
+  "wires_over_1200": 48,
+  "of_which_root": 7,
+  "longest": 7490,
+  "mean_wire": 1133,
+  "backward": 90,
+  "overlap_nodes": 159,
+  "overlap_pairs": 193,
+  "comments": 0,
+  "extent": [
+   9779,
+   6064
+  ]
+ },
+ "clean": {
+  "nodes": 202,
+  "orphans": 0,
+  "distinct_positions": 202,
+  "expression_wires": 234,
+  "root_wires": 7,
+  "wires_over_1200": 40,
+  "of_which_root": 7,
+  "longest": 10367,
+  "mean_wire": 1150,
+  "backward": 4,
+  "overlap_nodes": 0,
+  "overlap_pairs": 0,
+  "comments": 0,
+  "extent": [
+   12400,
+   6834
+  ]
+ }
+}
