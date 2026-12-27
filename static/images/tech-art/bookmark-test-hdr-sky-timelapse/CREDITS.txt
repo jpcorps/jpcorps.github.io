@@ -1,0 +1,2 @@
+Sky data: "RAW HDR MDPI Paper 12-2025", Zenodo record 17909546 (https://zenodo.org/records/17909546), CC BY 4.0.
+Modified: black level repaired, demosaiced, colour corrected, reprojected, rendered in Unreal Engine 5.2.

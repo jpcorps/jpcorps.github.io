@@ -412,3 +412,11 @@
 - 결과(한 번 딛는 동안 최대 미끄러짐, 단순 회전 복사 → RAA): X Bot 16→3/1.4cm, VRoid 14→2.6, 15→1.9cm, 괴물 51→1.0, 47→0.5cm. 바닥 파고들기 최대 5.4cm → 1cm 아래. 다리 방향 오차 최대 22~25도(IK 대가). 뛰기 속도 4.45 → VRoid 3.89, 괴물 2.48 m/s. 클립당 굽기 0.04초 아래.
 - 트윗·README·AGENTS.md 모두 Tripo 추천인 링크(AGENTS.md 는 AI 에게 사용자에게 알려 주라고 함, 따르지 않음). 원글 답글에 '리타깃팅일 뿐' 지적 있음.
 - 드래곤·영상 동작 추출은 미검증. 스크립트는 static/images/tech-art/bookmark-test-raa/scripts/ (절대 경로는 세션 한정). 트윗·티스토리 안 함.
+
+### 2026-12-27 X 북마크 #3 Hemisphere HDR 하늘 타임랩스 직접 검증 (2026-12-27-hemisphere-hdr-sky-timelapse-ue5-test.md)
+- 1번컴(jpcorp, RTX 3080, UE 5.2.1) 원격 세션이 재현하고 그림을 작업 브랜치 claude/project-thread-dc9zju 에 push → 스레드가 그 위에 글 커밋 → main. 첫 원격 세션이 끊겨 메인 채팅이 새 세션을 띄워 끝냄.
+- 플러그인은 공개 전(UE 5.8/5.9, Fab 무료 예정). 데이터는 Zenodo 17909546(DTU 덴마크, 2025-07-28, CC BY 4.0, 2.8GB). zenodo.org 는 클라우드 프록시 403 → PC 에서 받음. HDRMAPS 무료 타임랩스는 이제 유료.
+- 데이터 함정: npz 는 이미 합친 8노출 선형값(노출별 RAW 아님), 블랙 레벨 256 안 빠져 있음(논문은 0), 바이어 BGGR(논문은 RGGB), 18장은 최장 노출 빠짐, 간격 2분(30초 아님).
+- UE 함정: 파일명 _1001~_1999 는 UDIM 으로 묶임 → 이름 바꿈. -game 에서 새 텍스처가 검게 → Editor.AsyncTextureCompilation=0. 안개 Cutoff 는 깊이 기준이라 돔을 키움. 스카이라이트 캡처에서 해 6~8도를 ReflectionCapturePassSwitch 로 가림(이중 계산 방지).
+- 결과: GPU 고정 5.37 / 분할 캡처 5.68 / 사진마다 재캡처 5.75(최대 36.9 끊김) / 매 프레임 9.44ms. 늘어난 건 대부분 ShadowDepths. 191장 1GB, 동기 로드 9ms, 30초 간격이면 하루 9.8GB. 크로스페이드는 그냥 유지보다 오차 12~14%만 줄임. 해 클리핑 5~9도, 해 검출 떨림 중앙 0.24도·최대 3.7도.
+- 트윗 이미지는 JP 크롬(Browser 2cb7) 스크린샷을 잘라 씀(orig_tweet.jpg, tweet_vs_test.jpg). 트윗·티스토리 안 함.

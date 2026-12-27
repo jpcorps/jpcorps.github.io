@@ -70,3 +70,4 @@
 - 2026-12-27 | https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog (GPW 468호) | 2026-12-27-nvidia-forest-path-tracing.md
 - 2026-12-27 | (X 북마크 직접 검증) https://x.com/spankysully/status/2130532463877267607 , https://github.com/spankysully/unreal-skills | 2026-12-27-ue-material-cleanup-skill-test.md
 - 2026-12-27 | (X 북마크 직접 검증) https://x.com/GamefxAI/status/2131337707775197302 , https://github.com/GameFXAI/reverse-animate-anything | 2026-12-27-raa-reverse-animate-anything-test.md
+- 2026-12-27 | (X 북마크 직접 검증) https://x.com/WWeynants/status/2131186991169458201 , https://hemisphere.munduscreatus.com | 2026-12-27-hemisphere-hdr-sky-timelapse-ue5-test.md
