@@ -69,3 +69,4 @@
 - 2026-12-26 | (X 북마크 직접 검증) https://x.com/Stefan_3D_AI/status/2130929364913234320 , https://x.com/TencentHunyuan/status/2130603359417541069 | 2026-12-26-hy3d-polygen3-test.md
 - 2026-12-27 | https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog (GPW 468호) | 2026-12-27-nvidia-forest-path-tracing.md
 - 2026-12-27 | (X 북마크 직접 검증) https://x.com/spankysully/status/2130532463877267607 , https://github.com/spankysully/unreal-skills | 2026-12-27-ue-material-cleanup-skill-test.md
+- 2026-12-27 | (X 북마크 직접 검증) https://x.com/GamefxAI/status/2131337707775197302 , https://github.com/GameFXAI/reverse-animate-anything | 2026-12-27-raa-reverse-animate-anything-test.md

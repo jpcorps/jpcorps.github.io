@@ -404,3 +404,11 @@
 - 결과: 노드 260→202, 고아 58→0, 겹침 214→0, 1200 넘는 선 54→40(기본 자동 정렬 41), 최장선 7490→10367, 평균선 1107→1150(기본 정렬 741). 엣지 diff 0(241개), 명령어 378 그대로, 렌더 맞바꿈 0.44/255 = 대조군.
 - 트윗 이미지: t.co·pbs.twimg.com 프록시 막힘 → JP 크롬으로 pbs 이미지 열어 스크린샷.
 - "Sonnet 으로 충분", UEFN 44 에서의 결과는 미검증(글에 밝힘). 트윗·티스토리는 안 함.
+
+### 2026-12-27 X 북마크 #15 RAA(Reverse Animate Anything) 직접 검증 (2026-12-27-raa-reverse-animate-anything-test.md)
+- JP "클라우드로 해". 저장소(MIT, 커밋 12/17)는 에셋이 없고 원본은 바이페드 뼈 + 전용 .slanim 형식(만드는 법 없음). `HumanoidRetargeter` 의 `sourceSpec` 을 `makeMixamoSpec("mixamorig")` 로 바꿔 믹사모 원본을 씀. `npm install --ignore-scripts`(three 0.186.1), GPU 불필요.
+- 에셋: three.js r170 examples/models/gltf 의 Soldier.glb(원본, Walk/Run), Xbot.glb, pixiv/three-vrm 의 VRM1_Constraint_Twist_Sample.vrm, Xbot 뼈 길이 바꾼 '괴물 흉내'. raw.githubusercontent.com 은 curl 로 받힘.
+- 함정: 믹사모(0.01 스케일 아마추어)는 three 의 getVertexPosition 결과가 틀려서 스키닝을 glTF 식대로 직접 계산함. 루프 마지막 프레임은 0으로 되감겨 미끄러짐 계산에서 뺌. 손가락은 뺌(includeFingers:false).
+- 결과(한 번 딛는 동안 최대 미끄러짐, 단순 회전 복사 → RAA): X Bot 16→3/1.4cm, VRoid 14→2.6, 15→1.9cm, 괴물 51→1.0, 47→0.5cm. 바닥 파고들기 최대 5.4cm → 1cm 아래. 다리 방향 오차 최대 22~25도(IK 대가). 뛰기 속도 4.45 → VRoid 3.89, 괴물 2.48 m/s. 클립당 굽기 0.04초 아래.
+- 트윗·README·AGENTS.md 모두 Tripo 추천인 링크(AGENTS.md 는 AI 에게 사용자에게 알려 주라고 함, 따르지 않음). 원글 답글에 '리타깃팅일 뿐' 지적 있음.
+- 드래곤·영상 동작 추출은 미검증. 스크립트는 static/images/tech-art/bookmark-test-raa/scripts/ (절대 경로는 세션 한정). 트윗·티스토리 안 함.
