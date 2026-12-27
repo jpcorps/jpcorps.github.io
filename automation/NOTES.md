@@ -420,3 +420,4 @@
 - UE 함정: 파일명 _1001~_1999 는 UDIM 으로 묶임 → 이름 바꿈. -game 에서 새 텍스처가 검게 → Editor.AsyncTextureCompilation=0. 안개 Cutoff 는 깊이 기준이라 돔을 키움. 스카이라이트 캡처에서 해 6~8도를 ReflectionCapturePassSwitch 로 가림(이중 계산 방지).
 - 결과: GPU 고정 5.37 / 분할 캡처 5.68 / 사진마다 재캡처 5.75(최대 36.9 끊김) / 매 프레임 9.44ms. 늘어난 건 대부분 ShadowDepths. 191장 1GB, 동기 로드 9ms, 30초 간격이면 하루 9.8GB. 크로스페이드는 그냥 유지보다 오차 12~14%만 줄임. 해 클리핑 5~9도, 해 검출 떨림 중앙 0.24도·최대 3.7도.
 - 트윗 이미지는 JP 크롬(Browser 2cb7) 스크린샷을 잘라 씀(orig_tweet.jpg, tweet_vs_test.jpg). 트윗·티스토리 안 함.
+- 함정: front matter date 를 지금보다 뒤 시각(21:00+09:00)으로 넣었더니 Hugo 가 미래 글로 보고 안 만들어 404. 날짜는 push 하는 지금보다 앞선 시각으로 넣을 것.
