@@ -425,3 +425,12 @@
 - 트윗 이미지는 JP 크롬(Browser 2cb7) 스크린샷을 잘라 씀(orig_tweet.jpg, tweet_vs_test.jpg). 트윗·티스토리 안 함.
 - 함정: front matter date 를 지금보다 뒤 시각(21:00+09:00)으로 넣었더니 Hugo 가 미래 글로 보고 안 만들어 404. 날짜는 push 하는 지금보다 앞선 시각으로 넣을 것.
 - (2026-12-27) 티스토리 DKAPTCHA 는 뜬 뒤 6분쯤 지나 답하면 맞아도 alert 로 실패한다. 뜨자마자 바로 답할 것. 실패하면 공개 발행이 "저장중"에서 멈추니, /manage/newpost 를 다시 열어 "이어서 쓸까요" 확인으로 복원한 뒤 완료→공개→공개 발행 하면 새 문제가 나온다.
+
+### 2026-12-28 데일리 글 (AMD 사면체 케이지 레이 트레이싱, GPW 467)
+- 채널 스레드가 씀. GPW 469 는 아직 없음(12-28 08시 KST, jendrikillner.com 최신 468). 그래서 467 의 GPUOpen TetCageAPI 공개 글 + 7월 바탕 글 + 논문 PDF(gpuopen.com/download/TetrahedralMeshes_AuthorsVersion.pdf, WebFetch 로 읽힘)로 씀.
+- gpuopen.com 은 curl 프록시 403. 이미지 주소는 WebFetch 결과의 img src 그대로 걸었고 직접 열어 확인은 못 함.
+- 테마(stack)의 youtube 숏코드는 start 인자를 무시한다(iframe 에 시작 시각 안 붙음). 시작 시각은 캡션 링크(?t=초)로 줌.
+- 그림 3장 직접(`static/images/tech-art/amd-tetrahedral-cages/make_figures.py`, 2D 삼각형 우리로 흉내, 약 15초, 숫자는 result.json). matplotlib 로그 축 눈금은 이 글꼴에서 마이너스 기호가 깨져 FixedFormatter 로 직접 적음.
+- 장난감 결과: 선분 2,999개 잎(1m)을 우리 꼭짓점 91개로 움직이면 최대 1.3mm 어긋남(12개 3.3cm, 37개 5mm). 월드 직접 교차 vs 칸마다 역변환한 광선 교차의 t 차이 5.6e-17. 거친 잎(선분 150개)은 잘린 뒤 조각이 1.1배에서 2.3배(논문 1.3~2.3배와 비슷).
+- 논문 숫자: RX 9070 XT, 대표 장면 5.84억 삼각형·280만 사면체·12.43ms·770MB(업데이트 9.66ms=78%), 풀 500개 시간 최대 9배·메모리 16.1배 절약, 식물 2.5만 포기 기존 BLAS 최대 80GB·300ms 넘음. techpowerup 의 '47배' 는 원문에서 확인 못 해 안 씀.
+- 트윗·티스토리 안 함.

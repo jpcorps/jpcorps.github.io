@@ -1,0 +1,98 @@
+{
+ "fig1": {
+  "segments": 2999,
+  "pieces": 3142,
+  "cage_tris": 124,
+  "cage_verts": 91,
+  "plant_verts": 3000
+ },
+ "fig2": {
+  "tA": 0.37401910911633696,
+  "tB": 0.3740191091163369,
+  "diff": 5.551115123125783e-17,
+  "tris_crossed": 4
+ },
+ "fig3": [
+  {
+   "h_cm": 25.0,
+   "cage_verts": 12,
+   "cage_tris": 10,
+   "pieces": 3014,
+   "max_err_cm": 3.316248281509035,
+   "mean_err_cm": 0.9806318295804607,
+   "coarse_growth": 1.0933333333333333
+  },
+  {
+   "h_cm": 20.0,
+   "cage_verts": 16,
+   "cage_tris": 14,
+   "pieces": 3028,
+   "max_err_cm": 2.0672139023540694,
+   "mean_err_cm": 0.6073326070890829,
+   "coarse_growth": 1.14
+  },
+  {
+   "h_cm": 12.5,
+   "cage_verts": 29,
+   "cage_tris": 34,
+   "pieces": 3060,
+   "max_err_cm": 0.5257954822384946,
+   "mean_err_cm": 0.1925809363921285,
+   "coarse_growth": 1.4
+  },
+  {
+   "h_cm": 10.0,
+   "cage_verts": 37,
+   "cage_tris": 44,
+   "pieces": 3070,
+   "max_err_cm": 0.5087744141748501,
+   "mean_err_cm": 0.13285395759014818,
+   "coarse_growth": 1.3866666666666667
+  },
+  {
+   "h_cm": 6.25,
+   "cage_verts": 68,
+   "cage_tris": 92,
+   "pieces": 3118,
+   "max_err_cm": 0.17368630625727313,
+   "mean_err_cm": 0.04923899220206691,
+   "coarse_growth": 1.7733333333333334
+  },
+  {
+   "h_cm": 5.0,
+   "cage_verts": 91,
+   "cage_tris": 124,
+   "pieces": 3142,
+   "max_err_cm": 0.1320399234019109,
+   "mean_err_cm": 0.03350191308209758,
+   "coarse_growth": 1.8466666666666667
+  },
+  {
+   "h_cm": 4.0,
+   "cage_verts": 126,
+   "cage_tris": 172,
+   "pieces": 3183,
+   "max_err_cm": 0.0847317378163254,
+   "mean_err_cm": 0.021502711354400374,
+   "coarse_growth": 1.9533333333333334
+  },
+  {
+   "h_cm": 3.125,
+   "cage_verts": 178,
+   "cage_tris": 234,
+   "pieces": 3234,
+   "max_err_cm": 0.05712266431207273,
+   "mean_err_cm": 0.013168202855226107,
+   "coarse_growth": 2.2266666666666666
+  },
+  {
+   "h_cm": 2.5,
+   "cage_verts": 251,
+   "cage_tris": 302,
+   "pieces": 3287,
+   "max_err_cm": 0.03319222960666158,
+   "mean_err_cm": 0.008048208949364897,
+   "coarse_growth": 2.3
+  }
+ ]
+}
