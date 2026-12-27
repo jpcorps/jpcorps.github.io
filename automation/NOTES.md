@@ -396,3 +396,11 @@
 - LinkedIn 글(GPW 468 의 Wave-Optics Glints)은 robots 로 막혀 못 읽음.
 - 그림 4장 직접(`static/images/tech-art/nvidia-forest-path-tracing/make_figures.py`, numpy+matplotlib, 약 15초, 결과 숫자는 result.json). matplotlib 글꼴 목록에 없는 글꼴(Noto Sans CJK KR)을 넣으면 경고가 수만 줄 쏟아진다 → 'WenQuanYi Zen Hei' 만 쓸 것.
 - 장난감 결과: 가지 3m·끝 40cm 휨, 조각 1/2/4개 오차 7.7/2.8/0.8cm, 1440p 1픽셀 기준 5m 6조각, 20m 3조각, 100m 1조각, 약 1km 부터 흔들 필요 없음. 6천만 그루×272조각 163억 → 거리 규칙+굽기 약 2,600만. OMM 잔가지(삼각형 544개) 6단계 애매한 칸 13%, 1KB. PTLAS 장난감 파티션 13,234개 중 28% 재빌드, 인스턴스로는 54.5%(원문 실제 효과는 프레임 25% 절약).
+
+### 2026-12-27 X 북마크 #76 UE Material Cleanup 스킬 직접 검증 (2026-12-27-ue-material-cleanup-skill-test.md)
+- 1번컴(env env_01NvmpjPEnd9nfX8VdXg4qDU) 세션 "바탕화면 및 다운로드 폴더 정리"가 연결돼 있어 그쪽에 맡김(JP 카드 허락). 결과를 작업 브랜치 claude/project-thread-ro3spg 에 push → 그 위에 글 커밋 → main 으로 fast-forward.
+- 스킬 = github.com/spankysully/unreal-skills material-graph-organization.md(커밋 031febe, CC BY 4.0). 마크다운 문서라 파서·배치·검증 코드는 AI 가 새로 짜야 함.
+- UE 5.1.1·5.2.1 둘 다 가이드 API 18개 없음(이름 있는 리루트, 코멘트 상자 생성·크기, 출력 노드 위치, 핀 이름 읽기). 10절 ctypes 메모리 쓰기는 안 함. 5.2 파이썬 코멘트는 크기 0(점).
+- 결과: 노드 260→202, 고아 58→0, 겹침 214→0, 1200 넘는 선 54→40(기본 자동 정렬 41), 최장선 7490→10367, 평균선 1107→1150(기본 정렬 741). 엣지 diff 0(241개), 명령어 378 그대로, 렌더 맞바꿈 0.44/255 = 대조군.
+- 트윗 이미지: t.co·pbs.twimg.com 프록시 막힘 → JP 크롬으로 pbs 이미지 열어 스크린샷.
+- "Sonnet 으로 충분", UEFN 44 에서의 결과는 미검증(글에 밝힘). 트윗·티스토리는 안 함.
