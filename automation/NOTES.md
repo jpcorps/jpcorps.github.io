@@ -420,6 +420,7 @@
 - 드래곤·영상 동작 추출은 미검증. 스크립트는 static/images/tech-art/bookmark-test-raa/scripts/ (절대 경로는 세션 한정). 트윗·티스토리 안 함.
 
 ### 2026-12-27 X 북마크 #3 Hemisphere HDR 하늘 타임랩스 직접 검증 (2026-12-27-hemisphere-hdr-sky-timelapse-ue5-test.md)
+- 2026-12-31 JP 요청으로 "해를 가리는 이유" 인용 주석을 추가(어떻게 만들었나 5번 아래). jpcorps.com 과 티스토리 /1079 둘 다 반영.
 - 1번컴(jpcorp, RTX 3080, UE 5.2.1) 원격 세션이 재현하고 그림을 작업 브랜치 claude/project-thread-dc9zju 에 push → 스레드가 그 위에 글 커밋 → main. 첫 원격 세션이 끊겨 메인 채팅이 새 세션을 띄워 끝냄.
 - 플러그인은 공개 전(UE 5.8/5.9, Fab 무료 예정). 데이터는 Zenodo 17909546(DTU 덴마크, 2025-07-28, CC BY 4.0, 2.8GB). zenodo.org 는 클라우드 프록시 403 → PC 에서 받음. HDRMAPS 무료 타임랩스는 이제 유료.
 - 데이터 함정: npz 는 이미 합친 8노출 선형값(노출별 RAW 아님), 블랙 레벨 256 안 빠져 있음(논문은 0), 바이어 BGGR(논문은 RGGB), 18장은 최장 노출 빠짐, 간격 2분(30초 아님).
