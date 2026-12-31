@@ -1,0 +1,17 @@
+{
+ "W": 640,
+ "H": 360,
+ "mask_pixels": 54083,
+ "mask_frac": 0.23473524305555554,
+ "near_seam_pixels": 53782,
+ "refine_samples": 128,
+ "brute_samples": 441,
+ "refine_err_px_mean": 0.6201227266292053,
+ "refine_err_px_p95": 0.6828550968371511,
+ "brute_err_px_mean": 0.8489442145301007,
+ "brute_err_px_p95": 2.401223250816031,
+ "refine_miss": 0.0,
+ "brute_miss": 0.0,
+ "radius_px_min": 2.5793705454685796,
+ "radius_px_max": 53.807315342161246
+}

@@ -453,3 +453,12 @@
 - 클라우드에 브라우저 실행 파일 없음(playwright 브라우저 미설치). GPU 측정 대신 numpy 소프트웨어 래스터라이저로 셰이더 실행 수를 셌다(static/images/tech-art/bookmark-test-sprite-stack/scripts/, 약 40초, 숫자는 result.json). matplotlib 은 pip 로 설치.
 - 결과(960×540, 55도, 건물 55·나무 15): 스택 사각형 1,121장, 셰이더 99만 번 = 보이는 픽셀당 8.3번, 앞→뒤 정렬+깊이 먼저 검사면 1.4번. 복셀 보이는 면 34,158장, 1.1번(최선 1.0). 최고 층 8/16/32/64 → 스택 5.8/7.3/8.8/14.6번, 복셀 최악 1.1~1.4. 빈칸 잘라 내기 4~18%만 절약. 면 30배, 메모리 0.62MB vs 1.72MB(병합 메시). 카메라 20도 아래부터 종이 판이 드러남.
 - Susuki 자체는 돌리지 않음(Rust, 저장소 접근 불가). Codrops: RTX 5080 에서 11.8만 조각 960×540 2ms. 트윗·티스토리 안 함.
+
+### 2027-01-01 데일리 글 (화면 공간 메시 이음매 블렌딩, GPW 469)
+- 채널 스레드가 씀. GPW 469(12-27)가 나와 있었음. jendrikillner.com 은 curl 프록시 403 이지만 WebFetch 는 읽힘(검색 결과에 없어도 열림).
+- 원문은 Jack Tollenaar 의 두 편(meshblending.html, meshblending2.html). jacktollenaar.top 은 curl 403, WebFetch 는 읽힘. 원문 그림 2장(blendon2.webp, iceon.webp)은 WebFetch 가 준 img 주소 그대로 걸었고 직접 열어 확인은 못 함. 날짜는 원문에 없음.
+- 그림 7장 직접(`static/images/tech-art/mesh-seam-blending/toy.py` + `figs.py`, numpy 레이캐스트 장면 640×360, 합쳐 몇 초, 숫자는 result.json). toy.py 를 먼저 돌려 scene.npz 를 만든 뒤 figs.py (scene.npz 는 커밋 안 함).
+- 장난감 결과: 후보 픽셀 23%, 반경 35cm 가 화면에서 3~54픽셀, 원 16점×8번=128번 읽기로 오차 95% 0.7픽셀 vs 21×21 격자 441번 2.4픽셀. 원문 1편은 거리·깊이 가중치를 평균하는데 평균이면 깊이가 달라도 1/4 섞여서 곱으로 바꿈(글에 밝힘).
+- 원문 숫자: RTX 4060 노트북, 1080p, 8×16 설정 2~3ms.
+- 로컬 Hugo 0.157.0 은 github.com 릴리스에서 curl 로 받힘. 테마는 서브모듈 커밋 c0f57ba 를 --depth 1 fetch.
+- 트윗·티스토리 안 함.

@@ -74,3 +74,4 @@
 - 2026-12-28 | https://gpuopen.com/learn/amd-worldmotion-tetcageapi/ (GPW 467, 바탕 https://gpuopen.com/learn/ray-tracing-massive-amounts-animated-geometry/ , HPG 2026 논문) | 2026-12-28-amd-tetrahedral-cages-animated-ray-tracing.md
 - 2026-12-30 | https://www.evolvebenchmark.com/blog-posts/neural-radiance-caching-linear-algebra/ (GPW 467, 바탕 https://arxiv.org/abs/2106.12372) | 2026-12-30-neural-radiance-caching-evolve-linalg.md
 - 2026-12-31 | (X 북마크 직접 검증) https://x.com/BeyondTheBoxCN/status/2133389219808641503 , https://x.com/sorcererxw/status/2133449134829154541 , https://tympanus.net/codrops/discover/susuki/ | 2026-12-31-sprite-stacking-vs-voxel-cost-test.md
+- 2027-01-01 | https://www.jacktollenaar.top/articles/meshblending.html , https://www.jacktollenaar.top/articles/meshblending2.html (GPW 469) | 2027-01-01-screen-space-mesh-seam-blending.md
