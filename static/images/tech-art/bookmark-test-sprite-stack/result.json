@@ -1,0 +1,172 @@
+{
+ "base": {
+  "stack_front": {
+   "quads": 1121,
+   "raster": 994415,
+   "alpha": 923303,
+   "early": 165377,
+   "covered": 119959
+  },
+  "stack_back": {
+   "quads": 1121,
+   "raster": 994415,
+   "alpha": 923303,
+   "early": 994415,
+   "covered": 119959
+  },
+  "voxel_front": {
+   "quads": 34158,
+   "raster": 136112,
+   "alpha": 136112,
+   "early": 124920,
+   "covered": 124920
+  },
+  "voxel_back": {
+   "quads": 34158,
+   "raster": 136112,
+   "alpha": 136112,
+   "early": 136112,
+   "covered": 124920
+  },
+  "stack_trim": {
+   "quads": 1121,
+   "raster": 934537,
+   "alpha": 923303,
+   "early": 127624
+  },
+  "screen": 518400,
+  "faces_all": 68316,
+  "faces_greedy": 19558,
+  "slices": 1121,
+  "slice_tex_bytes": 620096,
+  "greedy_mesh_bytes": 1721104,
+  "voxels": 143940,
+  "scale": 2.798390982077061
+ },
+ "sweep": [
+  {
+   "max_h": 8,
+   "stack_front": {
+    "quads": 610,
+    "raster": 509994,
+    "early": 157789,
+    "covered": 88331
+   },
+   "stack_back": {
+    "quads": 610,
+    "raster": 509994,
+    "early": 509994,
+    "covered": 88331
+   },
+   "voxel_front": {
+    "quads": 20447,
+    "raster": 100811,
+    "early": 93908,
+    "covered": 93908
+   },
+   "voxel_back": {
+    "quads": 20447,
+    "raster": 100811,
+    "early": 100811,
+    "covered": 93908
+   },
+   "stack_trim": {
+    "quads": 610,
+    "raster": 419602
+   }
+  },
+  {
+   "max_h": 16,
+   "stack_front": {
+    "quads": 828,
+    "raster": 659295,
+    "early": 179733,
+    "covered": 90424
+   },
+   "stack_back": {
+    "quads": 828,
+    "raster": 659295,
+    "early": 659295,
+    "covered": 90424
+   },
+   "voxel_front": {
+    "quads": 23649,
+    "raster": 105441,
+    "early": 95722,
+    "covered": 95722
+   },
+   "voxel_back": {
+    "quads": 23649,
+    "raster": 105441,
+    "early": 105441,
+    "covered": 95722
+   },
+   "stack_trim": {
+    "quads": 828,
+    "raster": 543382
+   }
+  },
+  {
+   "max_h": 32,
+   "stack_front": {
+    "quads": 1257,
+    "raster": 1001849,
+    "early": 165620,
+    "covered": 114081
+   },
+   "stack_back": {
+    "quads": 1257,
+    "raster": 1001849,
+    "early": 1001849,
+    "covered": 114081
+   },
+   "voxel_front": {
+    "quads": 36439,
+    "raster": 129451,
+    "early": 118607,
+    "covered": 118607
+   },
+   "voxel_back": {
+    "quads": 36439,
+    "raster": 129451,
+    "early": 129451,
+    "covered": 118607
+   },
+   "stack_trim": {
+    "quads": 1257,
+    "raster": 932301
+   }
+  },
+  {
+   "max_h": 64,
+   "stack_front": {
+    "quads": 2444,
+    "raster": 1876335,
+    "early": 168358,
+    "covered": 128876
+   },
+   "stack_back": {
+    "quads": 2444,
+    "raster": 1876335,
+    "early": 1876335,
+    "covered": 128876
+   },
+   "voxel_front": {
+    "quads": 66000,
+    "raster": 185176,
+    "early": 131675,
+    "covered": 131675
+   },
+   "voxel_back": {
+    "quads": 66000,
+    "raster": 185176,
+    "early": 185176,
+    "covered": 131675
+   },
+   "stack_trim": {
+    "quads": 2444,
+    "raster": 1796333
+   }
+  }
+ ]
+}
