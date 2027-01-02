@@ -470,3 +470,10 @@
 - 그림 6장 직접(`static/images/tech-art/unity-urp-new-graphics-ep1/make_figures.py`, numpy+matplotlib, WenQuanYi, 약 10초, 숫자는 result.json): 개념도, SSR 화면 밖 실패, 2D AO(수평선 오차 0.032 vs 무작위 8점 0.149), 2D 방 래디오시티(햇빛 바닥 7.5%, 총량 3.2배), 캐시 갱신량별 따라잡기(5% 도달: 전부 7, 25% 17, 12% 30, 6% 67프레임).
 - 수평선 AO 함정: 최대 각도 시작값을 0(수평)으로 두면 내리막 경사에서 틀림 → -π/2 부터.
 - 로컬 Hugo 0.157.0 빌드 확인(약 90초). 트윗·티스토리 안 함.
+
+### 2027-01-02 JP 요청 글 (트림 시트 정리, 2027-01-02-trim-sheet-basics.md)
+- 채널 스레드가 씀. JP 가 "트림시트 내용도 좀 잘 소개된거 찾아서 정리해봐" → 정리 뒤 "둘다 올려".
+- 자료: GDC Vault 2015 Morten Olsen 'The Ultimate Trim'(개요만 공개, 본편 회원용), Frozenbyte 위키, CG Channel(Justen Lazzaro 무료 툴), 80.lv Sanxia Street 1940, 로블록스 환경 아트 문서, Alex Nevarez ArtStation 블로그. YouTube WebFetch 는 한도로 막혀 Stylized Station 영상(HEMjgqD9wvo)은 저장된 설명만 읽고 임베드함.
+- 그림 6장 직접(`static/images/tech-art/trim-sheet-basics/make_figures.py`, numpy+matplotlib, WenQuanYi, 약 4초): 장난감 트림 시트(512, 띠 8줄) + 그 시트로만 입힌 건물 정면, 띠 배치/이어 붙이기, 처마 단면 UV 겹쳐 놓기, 45도 베벨 노멀 정육면체(numpy 레이 캐스트), 버텍스 컬러·데칼로 반복 가리기, 메모리 예시(20조각 고유 1024 80MB vs 트림 2048+타일 2048 32MB).
+- matplotlib 그림에 화살표를 transFigure 로 그리면 bbox_inches="tight" 가 잘라 내면서 위치가 어긋난다 → 번호표(원 배지)로 바꿈.
+- 트윗·티스토리 안 함.
