@@ -77,3 +77,4 @@
 - 2027-01-01 | https://www.jacktollenaar.top/articles/meshblending.html , https://www.jacktollenaar.top/articles/meshblending2.html (GPW 469) | 2027-01-01-screen-space-mesh-seam-blending.md
 - 2027-01-02 | (JP 요청) https://www.youtube.com/watch?v=zA_4ROL-TSM | 2027-01-02-unity-urp-new-graphics-features-ep1.md
 - 2027-01-02 | (JP 요청) https://gdcvault.com/play/1022323/The-Ultimate-Trim-Texturing-Techniques , https://wiki.frozenbyte.com/index.php/3D_Asset_Workflow:_Tile_Textures_and_Trimsheets , https://80.lv/articles/005cg-001agt-sanxia-street-1940-modular-approach-trim-sheets-decals | 2027-01-02-trim-sheet-basics.md
+- 2027-01-02 | (JP 요청) https://www.youtube.com/watch?v=XLI_bVi4WPc | 2027-01-02-expedition33-substance-texturing.md

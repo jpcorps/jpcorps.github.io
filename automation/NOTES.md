@@ -477,3 +477,9 @@
 - 그림 6장 직접(`static/images/tech-art/trim-sheet-basics/make_figures.py`, numpy+matplotlib, WenQuanYi, 약 4초): 장난감 트림 시트(512, 띠 8줄) + 그 시트로만 입힌 건물 정면, 띠 배치/이어 붙이기, 처마 단면 UV 겹쳐 놓기, 45도 베벨 노멀 정육면체(numpy 레이 캐스트), 버텍스 컬러·데칼로 반복 가리기, 메모리 예시(20조각 고유 1024 80MB vs 트림 2048+타일 2048 32MB).
 - matplotlib 그림에 화살표를 transFigure 로 그리면 bbox_inches="tight" 가 잘라 내면서 위치가 어긋난다 → 번호표(원 배지)로 바꿈.
 - 트윗·티스토리 안 함.
+### 2027-01-02 JP 요청 글 (33원정대 서브스턴스 데이즈 텍스처링 발표)
+- 글: content/posts/2027-01-02-expedition33-substance-texturing.md, 그림 static/images/tech-art/expedition33-substance-texturing/ (make_figures.py, numpy+matplotlib, 3초).
+- yt-dlp 는 프록시에서 www.youtube.com 이 막혀 못 씀. 클라우드 브라우저로 영상 페이지를 열고 설명란 "more" → "Show transcript" 를 누르면 자막 전체가 스냅샷에 나옴(영상이 unavailable 로 떠도 됨).
+- 굵게 안 끝 글자가 따옴표면(`**"…"**였어요`) 굵게가 깨진다. 따옴표를 빼거나 문장을 바꿀 것.
+- 여러 칸 그림은 tight_layout 대신 `plt.subplots(..., layout="constrained")` 를 쓰면 xlabel 과 아래 줄 제목이 안 겹친다.
+- 로컬 빌드: `git submodule update --init --depth 1 themes/hugo-theme-stack` 후 hugo 0.157.0 extended(깃허브 릴리스 curl)로 `hugo --quiet -d /tmp/site_out`.
