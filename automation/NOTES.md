@@ -462,3 +462,10 @@
 - 원문 숫자: RTX 4060 노트북, 1080p, 8×16 설정 2~3ms.
 - 로컬 Hugo 0.157.0 은 github.com 릴리스에서 curl 로 받힘. 테마는 서브모듈 커밋 c0f57ba 를 --depth 1 fetch.
 - 트윗·티스토리 안 함.
+
+### 2027-01-02 JP 요청 글 (벤 클라워드 'New Graphics Features in Unity URP - Episode 1', 데일리와 별개)
+- 채널 스레드가 씀. JP PC 크롬은 연결 안 돼 있었고, YouTube WebFetch 는 요청 한도로 두 번 막힘. **클라우드 브라우저(remote-browser)로 유튜브가 열렸다**(영상은 "Video unavailable" 이지만 제목·설명·챕터가 보이고, 설명란 'more' → 'Show transcript' 를 누르면 스냅샷에 자막 전체가 나옴). 봇 확인 요구는 이번엔 없었음.
+- 보조 자료: 유니티 포럼 공지 3편(SCGI, GTAO, SSR)과 Digital Production 6.7 LTS 기사는 WebFetch 로 읽힘. 포럼 그림(discourse-cdn)은 curl 403 이라 확인 못 해서 본문에 안 걸고 유튜브 임베드만 씀.
+- 그림 6장 직접(`static/images/tech-art/unity-urp-new-graphics-ep1/make_figures.py`, numpy+matplotlib, WenQuanYi, 약 10초, 숫자는 result.json): 개념도, SSR 화면 밖 실패, 2D AO(수평선 오차 0.032 vs 무작위 8점 0.149), 2D 방 래디오시티(햇빛 바닥 7.5%, 총량 3.2배), 캐시 갱신량별 따라잡기(5% 도달: 전부 7, 25% 17, 12% 30, 6% 67프레임).
+- 수평선 AO 함정: 최대 각도 시작값을 0(수평)으로 두면 내리막 경사에서 틀림 → -π/2 부터.
+- 로컬 Hugo 0.157.0 빌드 확인(약 90초). 트윗·티스토리 안 함.

@@ -1,0 +1,13 @@
+{
+ "ssr_hit_front": true,
+ "ssr_hit_down": false,
+ "ao_rmse_horizon": 0.03160191261238995,
+ "ao_rmse_random8": 0.148967644155831,
+ "gi_floor_lit_fraction": 0.075,
+ "gi_total_over_direct": 3.2341127585421443,
+ "gi_frames_to_5pct_K112": 7,
+ "gi_frames_to_5pct_K28": 17,
+ "gi_frames_to_5pct_K14": 30,
+ "gi_frames_to_5pct_K7": 67,
+ "gi_patches": 112
+}
