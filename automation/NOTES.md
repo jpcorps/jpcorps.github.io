@@ -483,3 +483,4 @@
 - 굵게 안 끝 글자가 따옴표면(`**"…"**였어요`) 굵게가 깨진다. 따옴표를 빼거나 문장을 바꿀 것.
 - 여러 칸 그림은 tight_layout 대신 `plt.subplots(..., layout="constrained")` 를 쓰면 xlabel 과 아래 줄 제목이 안 겹친다.
 - 로컬 빌드: `git submodule update --init --depth 1 themes/hugo-theme-stack` 후 hugo 0.157.0 extended(깃허브 릴리스 curl)로 `hugo --quiet -d /tmp/site_out`.
+- 발표 영상 장면 캡처(2027-01-02): 유튜브는 클라우드 브라우저에서 재생이 막혀도 GDC Vault(gdcvault.com/play/...) 플레이어는 재생된다. 전체화면·숫자키 이동은 안 되고, 진행바에 browser_drag_to_offset(가운데=50%, dx=(t/길이-0.5)*진행바폭)로 이동한 뒤 설명 문단에 hover 해 툴팁을 치우고 iframe 을 scale 3 으로 찍으면 1460x820 정도가 나온다. 슬라이드는 (18,150,1013,692), 화면 공유 시연은 y<690 으로 잘라 JPEG 85 로 저장했다. 캡션 시간은 유튜브 챕터와 안 맞을 수 있으니 'GDC Vault 영상 기준'이라고 밝힌다.

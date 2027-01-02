@@ -22,6 +22,8 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 {{< youtube XLI_bVi4WPc >}}
 *GDC 2026 서브스턴스 데이즈의 33원정대 텍스처링 발표입니다. 55분 정도이고, 중간에 서브스턴스 페인터 시연이 길게 들어 있습니다. (출처: [Adobe Substance 3D, YouTube](https://www.youtube.com/watch?v=XLI_bVi4WPc))*
 
+본문 중간의 장면 사진은 GDC Vault에 올라온 같은 발표 영상에서 캡처했습니다. 사진 아래 시간은 GDC Vault 영상 기준입니다.
+
 ## 먼저 한 장으로 보기
 
 ![33원정대 텍스처링 개념도](/images/tech-art/expedition33-substance-texturing/fig1_concept.png)
@@ -43,12 +45,18 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 그래서 빛만이 아니라 **형태, 재질, 색까지 전부 대비를 세게** 주는 게 원칙이었다고 합니다.
 배경은 "살아 있는 그림"을 목표로 컨셉 아트의 분위기를 엔진에서 그대로 살리려 했고요. ([4:02](https://www.youtube.com/watch?v=XLI_bVi4WPc&t=242))
 
+![미술 방향 슬라이드](/images/tech-art/expedition33-substance-texturing/cap01_art_direction.jpg)
+*GDC Vault 발표 영상 7:05 장면입니다. 미술 방향 슬라이드로, 현실적인 건축에 상상 속 요소를 섞고 분위기를 중시하며 살아 있는 그림 같은 배경을 목표로 한다고 적혀 있습니다. 아래 두 장의 컨셉 아트에서 강한 색 대비가 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
 ## 스마트 머티리얼은 만들면서 쌓는다
 
 흥미로웠던 건 스마트 머티리얼을 처음부터 잔뜩 만들어 두지 않았다는 점입니다.
 제작하다가 잘 나온 소품이 생기면 그걸 스마트 머티리얼로 떠 둡니다.
 예를 들어 뤼미에르 레벨의 소품에서 나온 흑금 메탈이 다른 레벨로, 캐릭터 팀으로 넘어갑니다. ([8:57](https://www.youtube.com/watch?v=XLI_bVi4WPc&t=537))
 캐릭터와 배경이 같은 재질을 쓰니 둘이 한 세계처럼 붙어 보이는 효과도 덤으로 생겼다고 해요.
+
+![흑금 재질 예시 슬라이드](/images/tech-art/expedition33-substance-texturing/cap02_black_gold.jpg)
+*GDC Vault 발표 영상 11:30 장면입니다. 흑금(Black and Gold) 스마트 머티리얼을 입힌 소품들입니다. 창틀, 액자, 의자, 피아노, 조각상, 꽃병, 샹들리에가 모두 같은 재질 하나로 칠해져 있어 한 세계의 물건처럼 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
 
 ## 'Base' 레이어: 형태부터 잡고 재질은 나중에
 
@@ -69,6 +77,12 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 모서리는 밝게, 틈은 어둡게, 금속성과 러프니스도 세게 갈라서 반사가 확 살게 합니다. ([12:39](https://www.youtube.com/watch?v=XLI_bVi4WPc&t=759))
 
 굽기 오류가 보여도 안 보이는 곳이면 그냥 둡니다. 알랑 표현으로는 "싸울 곳을 골라라"였어요.
+
+![페인터의 Base 레이어 스택](/images/tech-art/expedition33-substance-texturing/cap05_painter_base_layers.jpg)
+*GDC Vault 발표 영상 20:30 장면입니다. 알랑이 갑옷에 Base를 깔아 둔 상태입니다. 오른쪽 레이어 창에 Curvature Invert, Curvature, AO, Light, Shadows 레이어가 차례로 쌓여 있고, 아직 재질을 얹지 않았는데도 주름과 모서리가 또렷하게 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
+![금 레이어 마스크](/images/tech-art/expedition33-substance-texturing/cap06_painter_gold_mask.jpg)
+*GDC Vault 발표 영상 25:07 장면입니다. Base 위에 금 레이어(Gold_Expedition)를 얹으면서 마스크만 띄워 본 장면입니다. 검은 부분이 금이 들어갈 곳이고, 체크무늬 부분은 가려지는 곳입니다. 오른쪽 아래에는 커버처를 더하기(Linear Dodge)로 섞는 설정이 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
 이렇게 해서 갑옷 한 벌에 실제 제작에서는 1시간쯤 걸렸다고 합니다.
 
 ## 반듯한 마스크는 가짜 티가 난다
@@ -76,6 +90,12 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 마티외는 배경 쪽에서 같은 원리를 씁니다.
 다만 스마트 마스크를 그대로 쓰면 가장자리가 너무 반듯해서 컴퓨터가 만든 티가 난대요.
 그래서 워프(warp) 노드로 가장자리를 흔들고, 한 겹을 더 얹어 넓고 밋밋한 면을 깨 줍니다.
+
+![커버처와 AO 슬라이드](/images/tech-art/expedition33-substance-texturing/cap03_curv_ao_slide.jpg)
+*GDC Vault 발표 영상 13:25 장면입니다. 배경 팀은 모든 에셋에 커버처와 AO를 더한다고 합니다. 노이즈를 넣거나 뺀 제너레이터, 구운 맵 직접 쓰기, 스마트 마스크 세 가지 방법을 쓴다고 적혀 있습니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
+![커버처와 AO를 얹은 건물](/images/tech-art/expedition33-substance-texturing/cap04_curv_ao_building.jpg)
+*GDC Vault 발표 영상 14:57 장면입니다. 왼쪽이 커버처 마스크이고 오른쪽이 Base에 AO 마스크를 얹은 결과입니다. 조각 장식의 모서리가 밝게, 틈이 어둡게 잡혀 형태가 잘 읽힙니다. 왼쪽 위 레이어 창에 워프(warp)와 레벨(Levels)을 건 커버처 레이어가 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
 
 ![마스크 가장자리 깨기](/images/tech-art/expedition33-substance-texturing/fig3_mask_breakup.png)
 *돌 네 덩어리의 AO와 커버처 마스크입니다. 그대로 쓰면 선이 자로 그은 듯 보이고, 워프로 흔들고 얕은 층을 하나 더 얹으면 손으로 칠한 것처럼 불규칙해 보입니다.*
@@ -91,9 +111,18 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 - UV 셸을 곧게 펴서 천 무늬 노이즈가 올바른 방향으로 흐르게 합니다.
 - 재질을 나눌 곳은 클릭 한 번에 선택되게 UV를 나눠 둡니다.
 
+![블렌더에서 본 셔츠 UV 이음매](/images/tech-art/expedition33-substance-texturing/cap07_blender_uv_seams.jpg)
+*GDC Vault 발표 영상 17:49 장면입니다. 블렌더에서 셔츠를 고른 모습입니다. 빨간 선이 UV 이음매인데, 실제 셔츠의 재봉선 자리를 따라 잘려 있는 게 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
+![페인터에서 셔츠 무늬 확인](/images/tech-art/expedition33-substance-texturing/cap08_painter_shirt_pattern.jpg)
+*GDC Vault 발표 영상 27:48 장면입니다. 페인터에서 와이어프레임과 체크 무늬를 띄워 본 장면입니다. UV 셸을 곧게 펴 두어서 바지의 체크 칸이 찌그러지지 않고 고르게 흐르는 게 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
 그러면 페인터에서 손으로 마스크를 칠하는 대신 **UV 셸 선택**으로 영역을 고를 수 있습니다.
 재사용도 철저합니다. 구스타브 정장 재질을 색만 바꿔 셔츠에 쓰고, 르누아르의 부츠 가죽을 다른 캐릭터에 쓰는 식이에요.
 적도 다른 적의 팔, 막대사탕 같은 부품을 가져와 모델링과 텍스처를 같이 재사용했다고 합니다.
+
+![적 캐릭터에 Base와 재질을 얹은 모습](/images/tech-art/expedition33-substance-texturing/cap09_enemy_base.jpg)
+*GDC Vault 발표 영상 30:06 장면입니다. 적 캐릭터를 칠하는 장면입니다. 레이어는 BASE 위에 재질 폴더(FINALGESTRAL), 어둡게 할 곳, 흰 모서리 레이어 몇 장뿐입니다. 스마트 머티리얼을 가져다 쓰니 레이어가 이만큼 짧게 끝나는 게 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
 
 ## 큰 건물은 마스크 워크플로
 
@@ -107,6 +136,9 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 - 커버처와 AO 마스크, 그리고 페인터에서 만든 추가 레이어 최대 4개(RGB 마스크)를 뽑습니다.
 - 엔진의 마스터 머티리얼이 이걸 받아 페인트 색, 금, 흐르는 페인트 효과를 입힙니다.
 
+![배의 마스크 설정](/images/tech-art/expedition33-substance-texturing/cap12_masks_setup_boat.jpg)
+*GDC Vault 발표 영상 37:46 장면입니다. 원정대 배의 마스크 설정 슬라이드입니다. 아래가 칠한 결과이고, 위는 마스크를 색으로 띄운 모습입니다. 판자마다 얼룩 위치가 달라서 큰 배인데도 같은 무늬가 반복돼 보이지 않습니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
 실제로 한 레벨의 기둥을 크림슨 숲에서 바탕 텍스처와 파라미터만 바꿔 다시 썼다고 해요.
 원정대 배 바닥의 물 자국과 녹도 이 방식이었습니다.
 이 워크플로는 80.lv 블로그 글에서 배웠다고 하더라고요.
@@ -114,12 +146,21 @@ image: "/images/tech-art/expedition33-substance-texturing/fig1_concept.png"
 텍스처 출력도 아낍니다. 일반 에셋은 맵 두 장이고, 노멀은 R과 G만 저장한 뒤 B는 셰이더에서 다시 계산합니다. ([39:20](https://www.youtube.com/watch?v=XLI_bVi4WPc&t=2360))
 배경 텍스처는 전부 2K입니다.
 
+![텍스처 패킹 설정](/images/tech-art/expedition33-substance-texturing/cap13_texture_packing.jpg)
+*GDC Vault 발표 영상 40:04 장면입니다. 페인터의 출력 설정 화면입니다. 프리셋 이름(NCAO)으로 보아 노멀, 커버처, AO를 텍스처 한 장의 채널에 나눠 담는 설정으로 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
 ## 스타일라이즈 필터가 살려 준 DLC
 
 DLC 레벨 중에 아이가 상상한 듯한 2D 느낌의 레벨이 있었다고 합니다.
 처음에는 거친 붓으로 빛과 그림자를 손으로 칠했는데, 때마침 페인터 업데이트에 들어온 **스타일라이즈 필터**가 "우리를 살렸다"고 해요.
 필터 한 번으로 그림처럼 바뀌고, 노멀 맵에도 복사해 그림자를 더 또렷하게 했답니다.
 게임 속 액자 그림도 인게임 스크린숏에 유화 필터를 걸어 만들었대요.
+
+![페인터 스타일라이즈 레이어](/images/tech-art/expedition33-substance-texturing/cap10_enemy_stylization.jpg)
+*GDC Vault 발표 영상 32:35 장면입니다. DLC 적 캐릭터에 스타일라이즈 필터를 건 장면입니다. 레이어 창에 색용 Stylization과 노멀용 Stylization Normals가 따로 있어서, 색과 그림자를 같이 그림처럼 바꾼다는 게 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
+
+![스타일라이즈 예시 슬라이드](/images/tech-art/expedition33-substance-texturing/cap11_stylisation_slide.jpg)
+*GDC Vault 발표 영상 35:05 장면입니다. 같은 풍선을 비교한 슬라이드입니다. 왼쪽은 원본, 가운데는 유화 효과(MatFX oil painting), 오른쪽은 거기에 스타일라이즈를 더한 것으로, 오른쪽으로 갈수록 붓자국이 굵게 뭉쳐 보입니다. (출처: 알랑 레이노·마티외 코스타, "Four Artists Use Substance 3D to Texture Clair Obscur: Expedition 33", [GDC Vault](https://gdcvault.com/play/1036061/Four-Artists-Use-Substance-3D))*
 
 ![스타일라이즈 원리 흉내](/images/tech-art/expedition33-substance-texturing/fig5_stylize.png)
 *페인터 필터 자체는 아니고, 비슷한 원리의 쿠와하라 필터로 흉내 낸 그림입니다. 필터를 두 번 걸자 잔무늬 양이 원본의 약 35퍼센트로 줄고, 잔노이즈가 붓으로 뭉갠 듯한 덩어리로 바뀐 게 보입니다.*
